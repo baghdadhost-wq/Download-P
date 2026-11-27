@@ -1,0 +1,316 @@
+import Foundation
+import Combine
+import CryptoKit
+
+struct Piece: Codable, Identifiable {
+    var id = UUID()
+    var start: Int64
+    var end: Int64
+    var complete = false
+    var failures = 0
+}
+
+struct Transfer: Codable, Identifiable {
+    enum State: String, Codable { case queued, running, paused, failed, done }
+    var id = UUID()
+    var url: URL
+    var name: String
+    var queue: String
+    var state = State.queued
+    var lanes: Int
+    var total: Int64 = -1
+    var validator: String?
+    var pieces = [Piece]()
+    var cursor: Int64 = 0
+    var parallel = false
+    var error: String?
+    var expectedHash: String?
+    var digest: String?
+    var created = Date()
+    var earliest = Date.distantPast
+    var cellular = true
+    var category: String {
+        switch (name as NSString).pathExtension.lowercased() {
+        case "mp4","mov","webm","m4v": return "Video"
+        case "mp3","wav","flac","m4a": return "Audio"
+        case "gguf","safetensors": return "Models"
+        case "pdf","docx","txt","epub": return "Documents"
+        default: return "Other"
+        }
+    }
+}
+
+final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
+    static let shared = Transfers()
+    static let identifier = "com.baghdadhost.DownloadP.transfers"
+    let fm = FileManager.default
+    lazy var root = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Transfers")
+    lazy var library = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    @Published var jobs = [Transfer]()
+    @Published var bytes = [UUID:Int64]()
+    @Published var rates = [UUID:Double]()
+    @Published var notice: String?
+    var backgroundFinished: (() -> Void)?
+    private var ready = false
+    private var active = [UUID:URLSessionDownloadTask]()
+    private var samples = [UUID:(Date,Int64)]()
+    private let assembly = DispatchQueue(label: "DownloadP.merge", qos: .utility)
+    private var merging = Set<UUID>()
+    private lazy var session: URLSession = {
+        let c = URLSessionConfiguration.background(withIdentifier: Self.identifier)
+        c.httpMaximumConnectionsPerHost = 32
+        c.sessionSendsLaunchEvents = true
+        c.isDiscretionary = false
+        return URLSession(configuration: c, delegate: self, delegateQueue: .main)
+    }()
+    override init() {
+        super.init()
+        do {
+            try fm.createDirectory(at: root, withIntermediateDirectories: true)
+            let manifest = root.appendingPathComponent("jobs.json")
+            if fm.fileExists(atPath: manifest.path) {
+                jobs = try JSONDecoder().decode([Transfer].self, from: Data(contentsOf: manifest))
+            }
+        } catch { notice = error.localizedDescription; return }
+        session.getAllTasks { tasks in
+            DispatchQueue.main.async {
+                for case let task as URLSessionDownloadTask in tasks {
+                    guard let key = task.taskDescription.flatMap(UUID.init(uuidString:)),
+                          let i = self.owner(key), self.jobs[i].state == .running,
+                          self.active[key] == nil else { task.cancel(); continue }
+                    self.active[key] = task
+                    if task.state == .suspended { task.resume() }
+                }
+                self.ready = true
+                self.pump()
+            }
+        }
+    }
+    func file(_ j: Transfer) -> URL {
+        library.appendingPathComponent(j.category).appendingPathComponent(j.id.uuidString).appendingPathComponent(j.name)
+    }
+    private func part(_ p: UUID) -> URL { root.appendingPathComponent(p.uuidString) }
+    @discardableResult private func save() -> Bool {
+        do {
+            try JSONEncoder().encode(jobs).write(to: root.appendingPathComponent("jobs.json"), options: .atomic)
+            return true
+        } catch { notice = error.localizedDescription; return false }
+    }
+    func add(_ urls: [URL], queue: String, lanes: Int, date: Date, cellular: Bool, hash: String? = nil) {
+        for url in urls where ["https","http"].contains(url.scheme?.lowercased() ?? "") && url.host != nil {
+            let leaf = url.lastPathComponent
+            let name = ["",".","..","/"].contains(leaf) || leaf.contains("/") ? "download" : leaf
+            var j = Transfer(url: url, name: name, queue: queue, lanes: min(32,max(1,lanes)))
+            j.earliest = date
+            j.cellular = cellular
+            j.expectedHash = hash
+            jobs.append(j)
+        }
+        if save() { pump() }
+    }
+    private func owner(_ p: UUID) -> Int? { jobs.firstIndex { j in j.pieces.contains { $0.id == p && !$0.complete } } }
+    func received(_ j: Transfer) -> Int64 {
+        if j.state == .done { return j.total }
+        return j.pieces.reduce(0) { $0 + ($1.complete ? $1.end - $1.start + 1 : bytes[$1.id,default:0]) }
+    }
+    func pause(_ id: UUID) {
+        guard let i = jobs.firstIndex(where: { $0.id == id }), [.queued,.running].contains(jobs[i].state), !merging.contains(id) else { return }
+        jobs[i].state = .paused
+        cancelPending(i)
+        save(); pump()
+    }
+    private func cancelPending(_ i: Int) {
+        for k in jobs[i].pieces.indices where !jobs[i].pieces[k].complete {
+            let old = jobs[i].pieces[k].id
+            jobs[i].pieces[k].id = UUID()
+            active.removeValue(forKey: old)?.cancel()
+            bytes.removeValue(forKey: old)
+            rates.removeValue(forKey: old)
+            samples.removeValue(forKey: old)
+        }
+    }
+    func resume(_ id: UUID, replacement: URL? = nil) {
+        guard let i = jobs.firstIndex(where: { $0.id == id }), [.paused,.failed].contains(jobs[i].state) else { return }
+        if let replacement { jobs[i].url = replacement }
+        jobs[i].state = .queued
+        jobs[i].error = nil
+        for k in jobs[i].pieces.indices { jobs[i].pieces[k].failures = 0 }
+        if save() { pump() }
+    }
+    func move(_ id: UUID, queue: String) {
+        if let i = jobs.firstIndex(where: { $0.id == id }) { jobs[i].queue = queue; save(); pump() }
+    }
+    func prioritize(_ id: UUID) {
+        if let i = jobs.firstIndex(where: { $0.id == id }) { let j = jobs.remove(at:i); jobs.insert(j, at:0); save(); pump() }
+    }
+    func pump() {
+        guard ready else { return }
+        for i in jobs.indices {
+            if jobs[i].state == .queued {
+                let running = jobs.filter { $0.state == .running && $0.queue == jobs[i].queue }.count
+                guard running < max(1,UserDefaults.standard.integer(forKey:"limit."+jobs[i].queue)) else { continue }
+                jobs[i].state = .running
+            }
+            guard jobs[i].state == .running else { continue }
+            if jobs[i].pieces.isEmpty && !jobs[i].parallel { jobs[i].pieces = [Piece(start:0,end:-2)] }
+            if jobs[i].parallel {
+                let inFlight = jobs[i].pieces.filter { !$0.complete }.count
+                for _ in 0..<max(0,jobs[i].lanes-inFlight) where jobs[i].cursor < jobs[i].total {
+                    let j = jobs[i]
+                    let remaining = j.total-j.cursor
+                    let length = min(remaining,max(1048576,min(33554432,remaining / Int64(j.lanes*2))))
+                    jobs[i].pieces.append(Piece(start:j.cursor,end:j.cursor+length-1))
+                    jobs[i].cursor += length
+                }
+            }
+            let pending = jobs[i].pieces.filter { !$0.complete }
+            guard save() else { return }
+            if pending.isEmpty { merge(i); continue }
+            for piece in pending where active[piece.id] == nil {
+                var req = URLRequest(url:jobs[i].url)
+                req.allowsCellularAccess = jobs[i].cellular
+                req.setValue("identity", forHTTPHeaderField:"Accept-Encoding")
+                if let agent = UserDefaults.standard.string(forKey:"agent"), !agent.isEmpty { req.setValue(agent,forHTTPHeaderField:"User-Agent") }
+                if piece.end == -2 && jobs[i].lanes > 1 { req.setValue("bytes=0-0", forHTTPHeaderField:"Range") }
+                if piece.end >= 0 {
+                    req.setValue("bytes=\(piece.start)-\(piece.end)", forHTTPHeaderField:"Range")
+                    req.setValue(jobs[i].validator, forHTTPHeaderField:"If-Range")
+                }
+                let task = session.downloadTask(with:req)
+                task.taskDescription = piece.id.uuidString
+                task.earliestBeginDate = max(jobs[i].earliest,Date().addingTimeInterval(piece.failures == 0 ? 0 : pow(2,Double(piece.failures))))
+                active[piece.id] = task
+                task.resume()
+            }
+        }
+    }
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData count: Int64, totalBytesWritten written: Int64, totalBytesExpectedToWrite expected: Int64) {
+        guard let key = downloadTask.taskDescription.flatMap(UUID.init(uuidString:)), let i = owner(key) else { return }
+        let now = Date()
+        if let (when,old) = samples[key] {
+            let elapsed = now.timeIntervalSince(when)
+            guard elapsed >= 0.4 else { return }
+            rates[key] = Double(written-old)/elapsed
+        }
+        samples[key] = (now,written)
+        bytes[key] = written
+        if !jobs[i].parallel && expected > 1 { jobs[i].total = expected }
+    }
+    func urlSession(_ session: URLSession, downloadTask task: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        guard let key = task.taskDescription.flatMap(UUID.init(uuidString:)), let i = owner(key),
+              let k = jobs[i].pieces.firstIndex(where: { $0.id == key }), let res = task.response as? HTTPURLResponse else { return }
+        let p = jobs[i].pieces[k]
+        do {
+            let size = try fm.attributesOfItem(atPath: location.path)[.size] as? NSNumber
+            guard let n = size?.int64Value else { throw Failure("Unknown file size") }
+            let range = res.value(forHTTPHeaderField:"Content-Range") ?? ""
+            let tag = res.value(forHTTPHeaderField:"ETag")
+            if p.end == -2 && res.statusCode == 206 && range.hasPrefix("bytes 0-0/") && n == 1,
+               let total = Int64(range.dropFirst(10)), total > 0 {
+                jobs[i].total = total
+                if let tag, tag.hasPrefix("\""), tag.hasSuffix("\"") {
+                    jobs[i].parallel = true
+                    jobs[i].validator = tag
+                    jobs[i].cursor = 0
+                    jobs[i].pieces = []
+                } else { jobs[i].pieces = [Piece(start:0,end:-1)] }
+            } else if p.end < 0 && res.statusCode == 200 {
+                jobs[i].total = n
+                jobs[i].pieces[k].end = n-1
+                try stage(location,key)
+                jobs[i].pieces[k].complete = true
+            } else if p.end >= 0 && res.statusCode == 206 && range == "bytes \(p.start)-\(p.end)/\(jobs[i].total)" && n == p.end-p.start+1 && (tag == nil || tag == jobs[i].validator) {
+                try stage(location,key)
+                jobs[i].pieces[k].complete = true
+            } else if (p.end >= 0 && res.statusCode == 200) || (p.end == -2 && res.statusCode == 416) {
+                // The representation changed or the server rejects the probe. Restart as a single GET.
+                cancelPending(i)
+                for old in jobs[i].pieces where old.complete { try? fm.removeItem(at:part(old.id)) }
+                jobs[i].pieces = [Piece(start:0,end:-1)]
+                jobs[i].parallel = false
+                jobs[i].total = -1
+            } else {
+                if [408,429,500,502,503,504].contains(res.statusCode), jobs[i].pieces[k].failures < 4 {
+                    jobs[i].pieces[k].failures += 1
+                } else { throw Failure("HTTP \(res.statusCode) · \(range)") }
+            }
+        } catch { fail(i,error) }
+        clear(key); save(); pump()
+    }
+    private func stage(_ url: URL,_ key: UUID) throws {
+        let dest = part(key)
+        if fm.fileExists(atPath:dest.path) { try fm.removeItem(at:dest) }
+        try fm.moveItem(at:url,to:dest)
+    }
+    private func clear(_ key: UUID) { active[key] = nil; bytes[key] = nil; rates[key] = nil; samples[key] = nil }
+    private func fail(_ i: Int,_ error: Error) {
+        jobs[i].state = .failed
+        jobs[i].error = error.localizedDescription
+        cancelPending(i)
+    }
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        guard let error, let key = task.taskDescription.flatMap(UUID.init(uuidString:)), let i = owner(key),
+              let k = jobs[i].pieces.firstIndex(where: { $0.id == key }) else { return }
+        clear(key)
+        jobs[i].pieces[k].failures += 1
+        if jobs[i].pieces[k].failures > 4 { fail(i,error) }
+        save(); pump()
+    }
+    private func merge(_ i: Int) {
+        let j = jobs[i]
+        guard merging.insert(j.id).inserted else { return }
+        let dest = file(j)
+        let files = j.pieces.sorted { $0.start < $1.start }.map { part($0.id) }
+        assembly.async {
+            let temp = dest.deletingLastPathComponent().appendingPathComponent(".partial-" + UUID().uuidString)
+            defer { try? self.fm.removeItem(at:temp) }
+            do {
+                try self.fm.createDirectory(at:dest.deletingLastPathComponent(),withIntermediateDirectories:true)
+                guard self.fm.createFile(atPath:temp.path,contents:nil) else { throw Failure("Cannot create file") }
+                let out = try FileHandle(forWritingTo:temp)
+                defer { try? out.close() }
+                var sha = SHA256()
+                var length: Int64 = 0
+                for url in files {
+                    let input = try FileHandle(forReadingFrom:url)
+                    defer { try? input.close() }
+                    while let data = try input.read(upToCount:1048576), !data.isEmpty {
+                        sha.update(data:data); try out.write(contentsOf:data); length += Int64(data.count)
+                    }
+                }
+                let digest = sha.finalize().map { String(format:"%02x",$0) }.joined()
+                guard length == j.total, j.expectedHash == nil || j.expectedHash?.lowercased() == digest else { throw Failure("File size or SHA-256 mismatch") }
+                try out.synchronize()
+                if self.fm.fileExists(atPath:dest.path) { _ = try self.fm.replaceItemAt(dest,withItemAt:temp) }
+                else { try self.fm.moveItem(at:temp,to:dest) }
+                DispatchQueue.main.async {
+                    guard let index = self.jobs.firstIndex(where: { $0.id == j.id }) else { return }
+                    self.jobs[index].state = .done
+                    self.jobs[index].digest = digest
+                    self.merging.remove(j.id)
+                    if self.save() { for url in files { try? self.fm.removeItem(at:url) } }
+                    self.pump(); self.finishEvents()
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    if let index = self.jobs.firstIndex(where: { $0.id == j.id }) { self.fail(index,error) }
+                    self.merging.remove(j.id); self.save(); self.pump(); self.finishEvents()
+                }
+            }
+        }
+    }
+    private var drained = false
+    func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
+        drained = true; finishEvents()
+    }
+    func finishEvents() {
+        guard drained, merging.isEmpty, let action = backgroundFinished else { return }
+        drained = false; backgroundFinished = nil; action()
+    }
+}
+
+struct Failure: LocalizedError {
+    let message: String
+    init(_ message: String) { self.message = message }
+    var errorDescription: String? { message }
+}
