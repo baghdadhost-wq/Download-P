@@ -29,7 +29,7 @@
   },
   "T00-008": {
     "status": "IN_PROGRESS",
-    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
+    "evidence": "REQUIREMENTS.md and PROGRESS.md map all 18 original sections to indexed tasks; final traceability audit pending."
   },
   "T01-001": {
     "status": "IN_PROGRESS",

@@ -13,3 +13,5 @@ Checkpoint 3: T00-002 compatibility decision verified by six passing unit tests 
 
 Checkpoint 4: changed Core/, Integration/DownloadPClient.swift, App/Transfers.swift, PackageTests/, Package.swift, project.yml, CI and architecture. Run swift test and the integration iOS build for this tree before promoting T00-003. Also inspect the FTP compiler fix on the task branch. T00-004 becomes available once T00-003 is verified.
 Same milestone: Swift 6.1.2 Linux swift test passed all three XCTest cases; T00-003 now TESTED. Wait for the native iOS target to link DownloadPCore before marking VERIFIED.
+
+Traceability checkpoint: REQUIREMENTS.md now retains all 18 original sections and their numerical examples, with stable R identifiers. PROGRESS.md includes a corresponding per-feature baseline matrix. The supplied 285-task engineering catalog remains intact. Current independent work while the native link test runs: T22-001 standalone range fixture and reproducible tests.
