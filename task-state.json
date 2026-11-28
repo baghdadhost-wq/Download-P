@@ -1,1142 +1,1142 @@
 {
   "T00-001": {
-    "status": "IN_PROGRESS",
-    "evidence": "Clean clone at 4394e28; 31 original tracked paths. Inventory and source review in progress."
+    "status": "VERIFIED",
+    "evidence": "python3 scripts/check_inventory.py passed: 285 cards, 31 baseline files preserved, including README prefix. Objective-by-objective source review in task-state.json. Build regression captured in TESTS.md."
   },
   "T00-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
   },
   "T00-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
   },
   "T00-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
   },
   "T00-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
   },
   "T00-006": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
   },
   "T00-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
   },
   "T00-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
   },
   "T01-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Transfers.pump issues a one-byte GET; general HEAD and bounded response handling are incomplete."
   },
   "T01-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Per-file lanes and session per-host cap exist. No independent global running-file budget."
   },
   "T01-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-010": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-011": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-012": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-013": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-014": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-015": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-016": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-017": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/DownloadP.swift"
   },
   "T01-018": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/DownloadP.swift"
   },
   "T02-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift"
   },
   "T02-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift"
   },
   "T02-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T02-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T02-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift"
   },
   "T02-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Retry uses capped attempts and powers of two; jitter and Retry-After are missing."
   },
   "T02-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T02-008": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift"
   },
   "T02-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T02-010": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T02-011": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T02-012": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Startup compares part sizes; same-length corruption is detectable only when a reference digest is supplied at final merge."
   },
   "T02-013": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift"
   },
   "T03-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T03-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift"
   },
   "T03-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T03-004": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift"
   },
   "T03-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "New ranges are assigned from an untouched cursor; no reassignment of the tail of an already active slow request."
   },
   "T03-006": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift"
   },
   "T03-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T03-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T03-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift"
   },
   "T03-010": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift"
   },
   "T03-011": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift"
   },
   "T03-012": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift"
   },
   "T04-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Background URLSession present. Device lock and continued delivery remain unverified. See TESTS.md."
   },
   "T04-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-010": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-011": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-012": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-013": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T04-014": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/DownloadP.swift; App/OfflineVideo.swift"
   },
   "T05-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T05-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T05-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T05-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T05-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T05-006": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Policies.swift"
   },
   "T05-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T05-008": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Policies.swift"
   },
   "T05-009": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Policies.swift"
   },
   "T05-010": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T06-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Range start dates are paced; no foreground token-bucket byte controller."
   },
   "T06-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T06-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T06-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T06-005": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Policies.swift"
   },
   "T06-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T06-007": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Policies.swift"
   },
   "T06-008": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Policies.swift"
   },
   "T06-009": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Policies.swift"
   },
   "T06-010": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/Policies.swift"
   },
   "T07-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-004": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-010": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-011": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-012": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-013": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-014": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-015": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-016": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T07-017": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Transfers.swift"
   },
   "T08-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-005": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-009": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-010": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Automation.swift; App/Browser.swift; App/Transfers.swift"
   },
   "T08-011": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Credentials challenge checks exist. Redirect leakage tests remain pending."
   },
   "T09-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-003": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-006": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-007": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-008": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-009": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-010": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T09-011": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "REST has bearer auth, input limits and constrained binding; outbound destination policy still needs review."
   },
   "T09-012": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Automation.swift; App/Inspection.swift"
   },
   "T10-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-002": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-003": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-010": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-011": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-012": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-013": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-014": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T10-015": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/DownloadP.swift; Share/ShareController.swift"
   },
   "T11-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-007": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-010": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-011": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-012": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-013": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-014": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-015": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-016": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-017": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T11-018": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Inspection.swift; App/Info.plist; App/en.lproj; App/ar.lproj"
   },
   "T12-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Audio and video representation pickers exist; subtitle selection missing."
   },
   "T12-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-010": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-011": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-012": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T12-013": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Browser.swift; App/OfflineVideo.swift; App/Dash.swift"
   },
   "T13-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Policies.swift; App/Sync.swift; App/Transfers.swift"
   },
   "T13-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Policies.swift; App/Sync.swift; App/Transfers.swift"
   },
   "T13-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Policies.swift; App/Sync.swift; App/Transfers.swift"
   },
   "T13-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Policies.swift; App/Sync.swift; App/Transfers.swift"
   },
   "T13-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Policies.swift; App/Sync.swift; App/Transfers.swift"
   },
   "T13-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Policies.swift; App/Sync.swift; App/Transfers.swift"
   },
   "T13-007": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Policies.swift; App/Sync.swift; App/Transfers.swift"
   },
   "T14-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/SiteArchive.swift"
   },
   "T14-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/SiteArchive.swift"
   },
   "T14-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/SiteArchive.swift"
   },
   "T14-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/SiteArchive.swift"
   },
   "T14-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/SiteArchive.swift"
   },
   "T14-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/SiteArchive.swift"
   },
   "T14-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/SiteArchive.swift"
   },
   "T14-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/SiteArchive.swift"
   },
   "T14-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/SiteArchive.swift"
   },
   "T15-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Browser.swift"
   },
   "T15-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Browser.swift"
   },
   "T15-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Browser.swift"
   },
   "T15-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Browser.swift"
   },
   "T15-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Browser.swift"
   },
   "T15-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Browser.swift"
   },
   "T15-007": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Browser.swift"
   },
   "T15-008": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Browser.swift"
   },
   "T16-001": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T16-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T16-003": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T16-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T16-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "FTP stream implementation in ExtraSources.swift fails to compile at baseline. See CI run 46110845389."
   },
   "T16-006": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T16-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T16-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T16-009": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T16-010": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T16-011": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/ExtraSources.swift; App/RemoteFiles.swift"
   },
   "T17-001": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-005": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-007": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-010": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T17-011": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/DownloadP.swift; App/Transfers.swift; App/RemoteFiles.swift"
   },
   "T18-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Automation.swift; App/Info.plist; Share/; Tools/downloadp.py"
   },
   "T18-002": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Automation.swift; App/Info.plist; Share/; Tools/downloadp.py"
   },
   "T18-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Automation.swift; App/Info.plist; Share/; Tools/downloadp.py"
   },
   "T18-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Automation.swift; App/Info.plist; Share/; Tools/downloadp.py"
   },
   "T18-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Automation.swift; App/Info.plist; Share/; Tools/downloadp.py"
   },
   "T18-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Automation.swift; App/Info.plist; Share/; Tools/downloadp.py"
   },
   "T18-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Automation.swift; App/Info.plist; Share/; Tools/downloadp.py"
   },
   "T19-001": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Automation.swift; Integration/DownloadPClient.swift"
   },
   "T19-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/Automation.swift; Integration/DownloadPClient.swift"
   },
   "T19-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Automation.swift; Integration/DownloadPClient.swift"
   },
   "T19-004": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Automation.swift; Integration/DownloadPClient.swift"
   },
   "T19-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Automation.swift; Integration/DownloadPClient.swift"
   },
   "T19-006": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Automation.swift; Integration/DownloadPClient.swift"
   },
   "T19-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Automation.swift; Integration/DownloadPClient.swift"
   },
   "T20-001": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Remote Transmission accepts magnet and torrent metadata. Native local torrent engine missing."
   },
   "T20-003": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-004": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-007": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-008": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-009": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-010": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "CLI distributes independent files. No cross-device byte-range coordinator."
   },
   "T20-011": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-012": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-013": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-014": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-015": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-016": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T20-017": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. App/ExtraSources.swift; App/Automation.swift; App/Sync.swift; Tools/downloadp.py; Integration/"
   },
   "T21-001": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Inspection.swift"
   },
   "T21-002": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Inspection.swift"
   },
   "T21-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Inspection.swift"
   },
   "T21-004": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Inspection.swift"
   },
   "T21-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Inspection.swift"
   },
   "T21-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. App/Transfers.swift; App/Inspection.swift"
   },
   "T21-007": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Inspection.swift"
   },
   "T21-008": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Inspection.swift"
   },
   "T21-009": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Inspection.swift"
   },
   "T22-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-002": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-005": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-006": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-007": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Simulator fixture exists; no physical-device lock/termination/reboot evidence."
   },
   "T22-009": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-010": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-011": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-012": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-013": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
   },
   "T22-014": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. Tests/background.py; .github/workflows/ios.yml"
   },
   "T23-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. project.yml; App/Info.plist; Shared/Groups.entitlements; .github/workflows/ios.yml; README.md"
   },
   "T23-002": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; App/Info.plist; Shared/Groups.entitlements; .github/workflows/ios.yml; README.md"
   },
   "T23-003": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. project.yml; App/Info.plist; Shared/Groups.entitlements; .github/workflows/ios.yml; README.md"
   },
   "T23-004": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. project.yml; App/Info.plist; Shared/Groups.entitlements; .github/workflows/ios.yml; README.md"
   },
   "T23-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IMPLEMENTED",
+    "evidence": "Implementation located; functional acceptance unverified. project.yml; App/Info.plist; Shared/Groups.entitlements; .github/workflows/ios.yml; README.md"
   },
   "T23-006": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; App/Info.plist; Shared/Groups.entitlements; .github/workflows/ios.yml; README.md"
   },
   "T23-007": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed project.yml; App/Info.plist; Shared/Groups.entitlements; .github/workflows/ios.yml; README.md"
   },
   "T23-008": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Base SHA release build failed (run 46110845389). Earlier successful artifacts belong to other SHAs."
   },
   "T24-001": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. PROGRESS.md; HANDOFF.md; ARCHITECTURE.md; LIMITATIONS.md"
   },
   "T24-002": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed PROGRESS.md; HANDOFF.md; ARCHITECTURE.md; LIMITATIONS.md"
   },
   "T24-003": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed PROGRESS.md; HANDOFF.md; ARCHITECTURE.md; LIMITATIONS.md"
   },
   "T24-004": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed PROGRESS.md; HANDOFF.md; ARCHITECTURE.md; LIMITATIONS.md"
   },
   "T24-005": {
-    "status": "NOT_STARTED",
-    "evidence": ""
+    "status": "IN_PROGRESS",
+    "evidence": "Partial coverage; full objective and boundary cases unverified. PROGRESS.md; HANDOFF.md; ARCHITECTURE.md; LIMITATIONS.md"
   },
   "T24-006": {
     "status": "NOT_STARTED",
-    "evidence": ""
+    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed PROGRESS.md; HANDOFF.md; ARCHITECTURE.md; LIMITATIONS.md"
   }
 }
