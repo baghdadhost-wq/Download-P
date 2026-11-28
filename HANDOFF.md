@@ -15,3 +15,5 @@ Checkpoint 4: changed Core/, Integration/DownloadPClient.swift, App/Transfers.sw
 Same milestone: Swift 6.1.2 Linux swift test passed all three XCTest cases; T00-003 now TESTED. Wait for the native iOS target to link DownloadPCore before marking VERIFIED.
 
 Traceability checkpoint: REQUIREMENTS.md now retains all 18 original sections and their numerical examples, with stable R identifiers. PROGRESS.md includes a corresponding per-feature baseline matrix. The supplied 285-task engineering catalog remains intact. Current independent work while the native link test runs: T22-001 standalone range fixture and reproducible tests.
+
+Checkpoint 6: extracted Tests/range_fixture.py and connected Tests/background.py to it. Added network error domain/code diagnostics in App/Transfers.swift for the failed probe seen in run 46110176357. Nine Python tests passed. Next inspect the matching simulator run, especially whether the first request reaches the fixture and the persisted NSError domain/code if it fails.

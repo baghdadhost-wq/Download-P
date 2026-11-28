@@ -1028,8 +1028,8 @@
     "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift; App/Inspection.swift"
   },
   "T22-001": {
-    "status": "IMPLEMENTED",
-    "evidence": "Implementation located; functional acceptance unverified. Tests/background.py; .github/workflows/ios.yml"
+    "status": "VERIFIED",
+    "evidence": "Tests/test_range_fixture.py passed three loopback HTTP integration cases covering GET, HEAD, suffix, invalid and empty ranges, validator mismatch and ignored Range. Simulator uses the same fixture."
   },
   "T22-002": {
     "status": "NOT_STARTED",

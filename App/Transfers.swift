@@ -380,7 +380,13 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     private func clear(_ key: UUID) { active[key] = nil; bytes[key] = nil; rates[key] = nil; samples[key] = nil }
     private func fail(_ i: Int,_ error: Error) {
         jobs[i].state = .failed
-        jobs[i].error = error.localizedDescription
+        let cause = error as NSError
+        // Persist domain/code only for networking failures; request URLs can contain credentials.
+        if cause.domain == NSURLErrorDomain || cause.domain == NSPOSIXErrorDomain {
+            let underlying = cause.userInfo[NSUnderlyingErrorKey] as? NSError
+            let detail = underlying.map { " (\($0.domain) \($0.code))" } ?? ""
+            jobs[i].error = "\(cause.domain) \(cause.code)"+detail
+        } else { jobs[i].error = error.localizedDescription }
         cancelPending(i)
     }
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {

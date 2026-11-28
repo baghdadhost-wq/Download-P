@@ -197,3 +197,5 @@ T00-003 advanced to TESTED after the 3/3 Swift package tests passed on Linux.
 | R18.17 | T11-012 | IMPLEMENTED | دعم تعدد النوافذ. |
 | R18.18 | T20-012 | IN_PROGRESS | استخدام الذكاء الاصطناعي لتصنيف الملفات وإدارة مهام التنزيل. |
 | R18.19 | T04-007 | IN_PROGRESS | أولوية المستخدم: استمرار التنزيل عند الخروج من التطبيق والانتقال إلى تطبيق آخر. |
+
+Checkpoint 6: T22-001 VERIFIED using actual loopback HTTP responses. Native simulator delivery remains open; the fixture alone cannot establish background transfer behavior.
