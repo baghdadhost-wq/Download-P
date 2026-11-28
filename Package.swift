@@ -11,6 +11,6 @@ let package = Package(
     targets: [
         .target(name: "DownloadPClient", path: "Integration"),
         .target(name: "DownloadPCore", path: "Core"),
-        .testTarget(name: "DownloadPTests", dependencies: ["DownloadPClient", "DownloadPCore"], path: "PackageTests")
+        .testTarget(name: "DownloadPTests", dependencies: ["DownloadPClient", "DownloadPCore"], path: "PackageTests", resources: [.copy("Fixtures")])
     ]
 )

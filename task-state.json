@@ -797,7 +797,7 @@
   },
   "T16-005": {
     "status": "IN_PROGRESS",
-    "evidence": "Corrected three CFNetwork compilation errors from CI 46110845389. Await matching Release build and actual FTP transfer tests."
+    "evidence": "Production CFNetwork adapter moved to DownloadPCore; exclusive output creation and failed partial cleanup. Python FTP fixture transferred all 76800 bytes and rejected missing file. Native FTPTests macOS execution pending."
   },
   "T16-006": {
     "status": "NOT_STARTED",

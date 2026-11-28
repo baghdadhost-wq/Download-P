@@ -1,29 +1,7 @@
 import SwiftUI
-import CFNetwork
+import DownloadPCore
 import UniformTypeIdentifiers
 
-private func fetchFTP(_ url:URL,to destination:URL,user:String,password:String)throws {
-    let stream = CFReadStreamCreateWithFTPURL(nil,url as CFURL).takeRetainedValue()
-    if !user.isEmpty {
-        let userKey = CFStreamPropertyKey(rawValue:kCFStreamPropertyFTPUserName)
-        let passwordKey = CFStreamPropertyKey(rawValue:kCFStreamPropertyFTPPassword)
-        guard CFReadStreamSetProperty(stream,userKey,user as CFString),
-              CFReadStreamSetProperty(stream,passwordKey,password as CFString) else {
-            throw Failure("تعذر إعداد بيانات دخول FTP")
-        }
-    }
-    guard CFReadStreamOpen(stream) else { throw Failure("تعذر فتح FTP") }
-    defer {CFReadStreamClose(stream)}
-    guard FileManager.default.createFile(atPath:destination.path,contents:nil) else { throw Failure("تعذر إنشاء الملف") }
-    let out = try FileHandle(forWritingTo:destination);defer {try? out.close()}
-    var buffer = [UInt8](repeating:0,count:65536)
-    while true {
-        let n = CFReadStreamRead(stream,&buffer,65536)
-        if n == 0 { break }
-        guard n > 0 else { throw Failure("FTP · "+String(describing:CFReadStreamCopyError(stream))) }
-        try out.write(contentsOf:Data(buffer.prefix(n)))
-    }
-}
 struct FTPForm:View {
     @EnvironmentObject var store:Transfers
     @State private var raw = ""
@@ -51,7 +29,7 @@ struct FTPForm:View {
                 let fm = FileManager.default
                 try fm.createDirectory(at:dir,withIntermediateDirectories:true)
                 let temp = dir.appendingPathComponent(".partial")
-                do { try fetchFTP(u,to:temp,user:username,password:password);try fm.moveItem(at:temp,to:dir.appendingPathComponent(u.lastPathComponent)) }
+                do { try FTPTransfer.download(u,to:temp,user:username,password:password);try fm.moveItem(at:temp,to:dir.appendingPathComponent(u.lastPathComponent)) }
                 catch { try? fm.removeItem(at:dir);throw error }
             }.value
             status = "تم حفظ الملف في Files › Download P › FTP"
