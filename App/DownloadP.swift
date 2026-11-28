@@ -15,6 +15,14 @@ final class Lifecycle: NSObject, UIApplicationDelegate {
 @main struct DownloadP: App {
     @UIApplicationDelegateAdaptor(Lifecycle.self) var lifecycle
     @StateObject private var store = Transfers.shared
+    init() {
+        #if DEBUG
+        if let raw = UserDefaults.standard.string(forKey:"DownloadPTestURL"),
+           let url = URL(string:raw),url.host == "127.0.0.1" {
+            Transfers.shared.add([url],queue:"Simulator",lanes:4,date:.now,cellular:true)
+        }
+        #endif
+    }
     var body: some Scene {
         WindowGroup {
             Home().environmentObject(store).onOpenURL { incoming in
@@ -29,6 +37,7 @@ final class Lifecycle: NSObject, UIApplicationDelegate {
 struct Home: View {
     @EnvironmentObject var store: Transfers
     @State private var search = ""
+    @Environment(\.scenePhase) private var phase
     @State private var adding = false
     @AppStorage("fileOrder") var order = 0
     @AppStorage("theme") var theme = 0
@@ -78,7 +87,7 @@ struct Home: View {
                     ShareLink(item:store.jobs.map { $0.url.absoluteString }.joined(separator:"\n")) { Label("تصدير الروابط",systemImage:"square.and.arrow.up") }
                 }.navigationTitle("الإعدادات")
             }.tabItem { Label("الإعدادات",systemImage:"gear") }
-        }.onAppear { Archives.shared.refreshDue() }.preferredColorScheme(theme == 0 ? nil : theme == 1 ? .light : .dark)
+        }.onAppear { Archives.shared.refreshDue(); store.importShares() }.onChange(of:phase) { _,state in if state == .active { store.importShares(); Archives.shared.refreshDue() } }.preferredColorScheme(theme == 0 ? nil : theme == 1 ? .light : .dark)
         .sheet(isPresented:$adding) { AddSheet() }
         .alert("تنبيه",isPresented:Binding(get:{store.notice != nil},set:{ if !$0 { store.notice = nil } })) { Button("حسنا") { store.notice = nil } } message: { Text(store.notice ?? "") }
     }

@@ -11,14 +11,26 @@ targets:
   DownloadP:
     type: application
     platform: iOS
-    sources: [App]
+    sources: [App, Shared/ShareInbox.swift]
     dependencies:
+      - target: DownloadPShare
       - package: SwiftSoup
       - package: SwiftSFTP
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.baghdadhost.DownloadP
         INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Shared/Groups.entitlements
+  DownloadPShare:
+    type: app-extension
+    platform: iOS
+    sources: [Share, Shared/ShareInbox.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.baghdadhost.DownloadP.Share
+        INFOPLIST_FILE: Share/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Shared/Groups.entitlements
+        SKIP_INSTALL: YES
 schemes:
   DownloadP:
     build:

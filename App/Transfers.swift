@@ -32,6 +32,7 @@ struct Transfer: Codable, Identifiable {
     var cellular = true
     var customCategory: String?
     var modelPath: String?
+    var inboxKey: UUID?
     var category: String {
         if let customCategory { return customCategory }
         switch (name as NSString).pathExtension.lowercased() {
@@ -109,7 +110,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             return true
         } catch { notice = error.localizedDescription; return false }
     }
-    @discardableResult func add(_ urls: [URL], queue: String, lanes: Int, date: Date, cellular: Bool, hash: String? = nil) -> [UUID] {
+    @discardableResult func add(_ urls: [URL], queue: String, lanes: Int, date: Date, cellular: Bool, hash: String? = nil, inboxKey:UUID? = nil) -> [UUID] {
         var added = [UUID]()
         for url in urls where ["https","http"].contains(url.scheme?.lowercased() ?? "") && url.host != nil {
             let leaf = url.lastPathComponent
@@ -124,9 +125,18 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             j.earliest = date
             j.cellular = cellular
             j.expectedHash = hash
+            j.inboxKey = inboxKey
             jobs.append(j); added.append(j.id)
         }
         if save() { pump() }; return added
+    }
+    func importShares() {
+        guard let inbox = try? ShareInbox.folder(), let files = try? fm.contentsOfDirectory(at:inbox,includingPropertiesForKeys:nil) else { return }
+        for path in files where path.pathExtension == "json" {
+            guard let data = try? Data(contentsOf:path), let item = try? JSONDecoder().decode(InboxItem.self,from:data) else { continue }
+            if !jobs.contains(where:{$0.inboxKey == item.id}) { add([item.url],queue:"Shared",lanes:4,date:.now,cellular:true,inboxKey:item.id) }
+            if save() { try? fm.removeItem(at:path) }
+        }
     }
     private func owner(_ p: UUID) -> Int? { jobs.firstIndex { j in j.pieces.contains { $0.id == p && !$0.complete } } }
     func received(_ j: Transfer) -> Int64 {
