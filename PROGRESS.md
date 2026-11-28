@@ -203,3 +203,5 @@ Checkpoint 6: T22-001 VERIFIED using actual loopback HTTP responses. Native simu
 T22-002 VERIFIED: the shared fixture now serves deterministic redirect, malformed range and validator-change paths. Four fixture tests passed. Transfer-engine rejection handling remains a separate app test.
 
 T22-003 VERIFIED. Eleven Python tests passed. The network fixture distinguishes connection truncation, stalled responses and slow peers.
+
+T22-004 TESTED at planner level. The shipping merge path now checks exact interval coverage before publishing, even when no reference digest is supplied. Six Swift tests passed; live delegate cancellation is outstanding.

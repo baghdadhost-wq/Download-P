@@ -1040,8 +1040,8 @@
     "evidence": "Real loopback clients observed IncompleteRead with exact partial bytes, a bounded socket timeout, and an independently completing fast request while a slow response remained open. Tests/test_range_fixture.py."
   },
   "T22-004": {
-    "status": "IN_PROGRESS",
-    "evidence": "Partial coverage; full objective and boundary cases unverified. Tests/background.py; .github/workflows/ios.yml"
+    "status": "TESTED",
+    "evidence": "6 Swift package tests passed, including all 32 lane widths, out-of-order completion, lease invalidation, gaps/overlaps, zero length and Int64 boundary. Live URLSession cancellation race remains to be verified."
   },
   "T22-005": {
     "status": "NOT_STARTED",

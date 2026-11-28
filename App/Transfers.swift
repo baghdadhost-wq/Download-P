@@ -4,14 +4,6 @@ import DownloadPCore
 import CryptoKit
 import UserNotifications
 
-struct Piece: Codable, Identifiable {
-    var id = UUID()
-    var start: Int64
-    var end: Int64
-    var complete = false
-    var failures = 0
-}
-
 struct Transfer: Codable, Identifiable {
     enum State: String, Codable { case queued, running, paused, failed, done }
     var id = UUID()
@@ -184,9 +176,8 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     private func resumeFile(_ id:UUID)->URL { root.appendingPathComponent(id.uuidString+".resume") }
     private func cancelPending(_ i: Int, keepResume:Bool = false) {
         for k in jobs[i].pieces.indices where !jobs[i].pieces[k].complete {
-            let old = jobs[i].pieces[k].id
-            let newKey = UUID()
-            jobs[i].pieces[k].id = newKey
+            let old = jobs[i].pieces[k].invalidateLease()
+            let newKey = jobs[i].pieces[k].id
             let running = active.removeValue(forKey:old)
             if keepResume, jobs[i].pieces[k].end < 0, let running {
                 awaitingResume.insert(newKey)
@@ -283,13 +274,15 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                 let inFlight = jobs[i].pieces.filter { !$0.complete }.count
                 for _ in 0..<max(0,jobs[i].lanes-inFlight) where jobs[i].cursor < jobs[i].total {
                     let j = jobs[i]
-                    let remaining = j.total-j.cursor
                     let quota = Int64(min(1048576,max(0,UserDefaults.standard.integer(forKey:"quotaMiB"))))*1048576
-                    let length = min(quota > 0 ? quota : Int64.max,remaining,max(1048576,min(33554432,remaining / Int64(j.lanes*2))))
-                    jobs[i].pieces.append(Piece(start:j.cursor,end:j.cursor+length-1))
-                    jobs[i].cursor += length
+                    guard let next = RangePlanner.next(cursor:j.cursor,total:j.total,lanes:j.lanes,budget:quota) else {
+                        fail(i,Failure("Invalid range allocation")); break
+                    }
+                    jobs[i].pieces.append(next)
+                    jobs[i].cursor = next.end + 1
                 }
             }
+            guard jobs[i].state == .running else { continue }
             let pending = jobs[i].pieces.filter { !$0.complete }
             if pending.isEmpty && merging.contains(jobs[i].id) { continue }
             guard save() else { return }
@@ -402,6 +395,9 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     }
     private func merge(_ i: Int) {
         let j = jobs[i]
+        guard RangePlanner.completeCoverage(j.pieces,total:j.total) else {
+            fail(i,Failure("Downloaded ranges do not cover this file exactly")); save(); return
+        }
         guard merging.insert(j.id).inserted else { return }
         let dest = file(j)
         let files = j.pieces.sorted { $0.start < $1.start }.map { part($0.id) }
