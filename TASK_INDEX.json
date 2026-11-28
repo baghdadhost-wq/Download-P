@@ -1,0 +1,2565 @@
+[
+  {
+    "id": "T00-001",
+    "path": "tasks/00-infrastructure/T00-001.md",
+    "objective": "Audit existing repository and preserve user changes",
+    "priority": "P0",
+    "after": []
+  },
+  {
+    "id": "T00-002",
+    "path": "tasks/00-infrastructure/T00-002.md",
+    "objective": "Select supported OS versions and document API availability",
+    "priority": "P0",
+    "after": [
+      "T00-001"
+    ]
+  },
+  {
+    "id": "T00-003",
+    "path": "tasks/00-infrastructure/T00-003.md",
+    "objective": "Configure Swift modules and dependency injection",
+    "priority": "P0",
+    "after": [
+      "T00-002"
+    ]
+  },
+  {
+    "id": "T00-004",
+    "path": "tasks/00-infrastructure/T00-004.md",
+    "objective": "Define persistent download state machine",
+    "priority": "P0",
+    "after": [
+      "T00-003"
+    ]
+  },
+  {
+    "id": "T00-005",
+    "path": "tasks/00-infrastructure/T00-005.md",
+    "objective": "Implement transactional metadata storage and migrations",
+    "priority": "P0",
+    "after": [
+      "T00-004"
+    ]
+  },
+  {
+    "id": "T00-006",
+    "path": "tasks/00-infrastructure/T00-006.md",
+    "objective": "Configure diagnostic logging with secret redaction",
+    "priority": "P0",
+    "after": [
+      "T00-005"
+    ]
+  },
+  {
+    "id": "T00-007",
+    "path": "tasks/00-infrastructure/T00-007.md",
+    "objective": "Configure build and test baseline",
+    "priority": "P0",
+    "after": [
+      "T00-006"
+    ]
+  },
+  {
+    "id": "T00-008",
+    "path": "tasks/00-infrastructure/T00-008.md",
+    "objective": "Define requirement traceability and architecture decisions",
+    "priority": "P0",
+    "after": [
+      "T00-007"
+    ]
+  },
+  {
+    "id": "T01-001",
+    "path": "tasks/01-download-engine/T01-001.md",
+    "objective": "Probe server capabilities using HEAD and bounded GET",
+    "priority": "P0",
+    "after": [
+      "T00-008"
+    ]
+  },
+  {
+    "id": "T01-002",
+    "path": "tasks/01-download-engine/T01-002.md",
+    "objective": "Validate HTTP Range and Content-Range responses",
+    "priority": "P0",
+    "after": [
+      "T01-001"
+    ]
+  },
+  {
+    "id": "T01-003",
+    "path": "tasks/01-download-engine/T01-003.md",
+    "objective": "Implement single-stream download including unknown length",
+    "priority": "P0",
+    "after": [
+      "T01-002"
+    ]
+  },
+  {
+    "id": "T01-004",
+    "path": "tasks/01-download-engine/T01-004.md",
+    "objective": "Implement parallel byte-range requests",
+    "priority": "P0",
+    "after": [
+      "T01-003"
+    ]
+  },
+  {
+    "id": "T01-005",
+    "path": "tasks/01-download-engine/T01-005.md",
+    "objective": "Configure 1 to 32 concurrent requests per file",
+    "priority": "P0",
+    "after": [
+      "T01-004"
+    ]
+  },
+  {
+    "id": "T01-006",
+    "path": "tasks/01-download-engine/T01-006.md",
+    "objective": "Enforce global and per-host concurrency limits",
+    "priority": "P0",
+    "after": [
+      "T01-005"
+    ]
+  },
+  {
+    "id": "T01-007",
+    "path": "tasks/01-download-engine/T01-007.md",
+    "objective": "Reuse connections through session pooling",
+    "priority": "P0",
+    "after": [
+      "T01-006"
+    ]
+  },
+  {
+    "id": "T01-008",
+    "path": "tasks/01-download-engine/T01-008.md",
+    "objective": "Persist segment files with bounded memory",
+    "priority": "P0",
+    "after": [
+      "T01-007"
+    ]
+  },
+  {
+    "id": "T01-009",
+    "path": "tasks/01-download-engine/T01-009.md",
+    "objective": "Merge segments in byte order using streaming IO",
+    "priority": "P0",
+    "after": [
+      "T01-008"
+    ]
+  },
+  {
+    "id": "T01-010",
+    "path": "tasks/01-download-engine/T01-010.md",
+    "objective": "Verify file length and reference hashes",
+    "priority": "P0",
+    "after": [
+      "T01-009"
+    ]
+  },
+  {
+    "id": "T01-011",
+    "path": "tasks/01-download-engine/T01-011.md",
+    "objective": "Support large files and disk capacity checks",
+    "priority": "P0",
+    "after": [
+      "T01-010"
+    ]
+  },
+  {
+    "id": "T01-012",
+    "path": "tasks/01-download-engine/T01-012.md",
+    "objective": "Calculate instantaneous average and peak speed",
+    "priority": "P0",
+    "after": [
+      "T01-011"
+    ]
+  },
+  {
+    "id": "T01-013",
+    "path": "tasks/01-download-engine/T01-013.md",
+    "objective": "Calculate ETA and downloaded remaining bytes",
+    "priority": "P0",
+    "after": [
+      "T01-012"
+    ]
+  },
+  {
+    "id": "T01-014",
+    "path": "tasks/01-download-engine/T01-014.md",
+    "objective": "Run multiple downloads concurrently",
+    "priority": "P0",
+    "after": [
+      "T01-013"
+    ]
+  },
+  {
+    "id": "T01-015",
+    "path": "tasks/01-download-engine/T01-015.md",
+    "objective": "Support HTTP redirects and safe filenames",
+    "priority": "P0",
+    "after": [
+      "T01-014"
+    ]
+  },
+  {
+    "id": "T01-016",
+    "path": "tasks/01-download-engine/T01-016.md",
+    "objective": "Implement adaptive concurrency",
+    "priority": "P0",
+    "after": [
+      "T01-015"
+    ]
+  },
+  {
+    "id": "T01-017",
+    "path": "tasks/01-download-engine/T01-017.md",
+    "objective": "Support verified mirror sources and failover",
+    "priority": "P0",
+    "after": [
+      "T01-016"
+    ]
+  },
+  {
+    "id": "T01-018",
+    "path": "tasks/01-download-engine/T01-018.md",
+    "objective": "Handle HTTP 1.1 2 and 3 negotiation",
+    "priority": "P0",
+    "after": [
+      "T01-017"
+    ]
+  },
+  {
+    "id": "T02-001",
+    "path": "tasks/02-resume-recovery/T02-001.md",
+    "objective": "Implement pause and resume state transitions",
+    "priority": "P0",
+    "after": [
+      "T01-018"
+    ]
+  },
+  {
+    "id": "T02-002",
+    "path": "tasks/02-resume-recovery/T02-002.md",
+    "objective": "Persist range offsets and validators",
+    "priority": "P0",
+    "after": [
+      "T02-001"
+    ]
+  },
+  {
+    "id": "T02-003",
+    "path": "tasks/02-resume-recovery/T02-003.md",
+    "objective": "Validate ETag Last-Modified and If-Range on resume",
+    "priority": "P0",
+    "after": [
+      "T02-002"
+    ]
+  },
+  {
+    "id": "T02-004",
+    "path": "tasks/02-resume-recovery/T02-004.md",
+    "objective": "Replace expired signed URLs after identity validation",
+    "priority": "P0",
+    "after": [
+      "T02-003"
+    ]
+  },
+  {
+    "id": "T02-005",
+    "path": "tasks/02-resume-recovery/T02-005.md",
+    "objective": "Recover from network loss and network changes",
+    "priority": "P0",
+    "after": [
+      "T02-004"
+    ]
+  },
+  {
+    "id": "T02-006",
+    "path": "tasks/02-resume-recovery/T02-006.md",
+    "objective": "Implement exponential backoff with jitter and Retry-After",
+    "priority": "P0",
+    "after": [
+      "T02-005"
+    ]
+  },
+  {
+    "id": "T02-007",
+    "path": "tasks/02-resume-recovery/T02-007.md",
+    "objective": "Classify HTTP 401 403 404 408 416 429 and 5xx errors",
+    "priority": "P0",
+    "after": [
+      "T02-006"
+    ]
+  },
+  {
+    "id": "T02-008",
+    "path": "tasks/02-resume-recovery/T02-008.md",
+    "objective": "Detect stalled requests and timeouts",
+    "priority": "P0",
+    "after": [
+      "T02-007"
+    ]
+  },
+  {
+    "id": "T02-009",
+    "path": "tasks/02-resume-recovery/T02-009.md",
+    "objective": "Recover from app crash using recovery journal",
+    "priority": "P0",
+    "after": [
+      "T02-008"
+    ]
+  },
+  {
+    "id": "T02-010",
+    "path": "tasks/02-resume-recovery/T02-010.md",
+    "objective": "Recover state after device restart",
+    "priority": "P0",
+    "after": [
+      "T02-009"
+    ]
+  },
+  {
+    "id": "T02-011",
+    "path": "tasks/02-resume-recovery/T02-011.md",
+    "objective": "Handle disk exhaustion without losing valid segments",
+    "priority": "P0",
+    "after": [
+      "T02-010"
+    ]
+  },
+  {
+    "id": "T02-012",
+    "path": "tasks/02-resume-recovery/T02-012.md",
+    "objective": "Detect corrupt segments and retry independently",
+    "priority": "P0",
+    "after": [
+      "T02-011"
+    ]
+  },
+  {
+    "id": "T02-013",
+    "path": "tasks/02-resume-recovery/T02-013.md",
+    "objective": "Provide manual retry and actionable error diagnostics",
+    "priority": "P0",
+    "after": [
+      "T02-012"
+    ]
+  },
+  {
+    "id": "T03-001",
+    "path": "tasks/03-dynamic-segmentation/T03-001.md",
+    "objective": "Model nonoverlapping byte interval ownership",
+    "priority": "P0",
+    "after": [
+      "T02-013"
+    ]
+  },
+  {
+    "id": "T03-002",
+    "path": "tasks/03-dynamic-segmentation/T03-002.md",
+    "objective": "Choose adaptive initial chunk sizes",
+    "priority": "P0",
+    "after": [
+      "T03-001"
+    ]
+  },
+  {
+    "id": "T03-003",
+    "path": "tasks/03-dynamic-segmentation/T03-003.md",
+    "objective": "Measure per-request throughput and latency",
+    "priority": "P0",
+    "after": [
+      "T03-002"
+    ]
+  },
+  {
+    "id": "T03-004",
+    "path": "tasks/03-dynamic-segmentation/T03-004.md",
+    "objective": "Detect slow or stalled segments",
+    "priority": "P0",
+    "after": [
+      "T03-003"
+    ]
+  },
+  {
+    "id": "T03-005",
+    "path": "tasks/03-dynamic-segmentation/T03-005.md",
+    "objective": "Implement dynamic work stealing from unfinished ranges",
+    "priority": "P0",
+    "after": [
+      "T03-004"
+    ]
+  },
+  {
+    "id": "T03-006",
+    "path": "tasks/03-dynamic-segmentation/T03-006.md",
+    "objective": "Safely cancel or bound active requests before splitting",
+    "priority": "P0",
+    "after": [
+      "T03-005"
+    ]
+  },
+  {
+    "id": "T03-007",
+    "path": "tasks/03-dynamic-segmentation/T03-007.md",
+    "objective": "Rebalance idle workers without duplicate writes",
+    "priority": "P0",
+    "after": [
+      "T03-006"
+    ]
+  },
+  {
+    "id": "T03-008",
+    "path": "tasks/03-dynamic-segmentation/T03-008.md",
+    "objective": "Persist atomic range ownership changes",
+    "priority": "P0",
+    "after": [
+      "T03-007"
+    ]
+  },
+  {
+    "id": "T03-009",
+    "path": "tasks/03-dynamic-segmentation/T03-009.md",
+    "objective": "Verify full coverage before final merge",
+    "priority": "P0",
+    "after": [
+      "T03-008"
+    ]
+  },
+  {
+    "id": "T03-010",
+    "path": "tasks/03-dynamic-segmentation/T03-010.md",
+    "objective": "Tune concurrency when additional requests reduce throughput",
+    "priority": "P0",
+    "after": [
+      "T03-009"
+    ]
+  },
+  {
+    "id": "T03-011",
+    "path": "tasks/03-dynamic-segmentation/T03-011.md",
+    "objective": "Provide fixed-range fallback for background transfers",
+    "priority": "P0",
+    "after": [
+      "T03-010"
+    ]
+  },
+  {
+    "id": "T03-012",
+    "path": "tasks/03-dynamic-segmentation/T03-012.md",
+    "objective": "Benchmark dynamic versus fixed segmentation",
+    "priority": "P0",
+    "after": [
+      "T03-011"
+    ]
+  },
+  {
+    "id": "T04-001",
+    "path": "tasks/04-background-execution/T04-001.md",
+    "objective": "Configure background URLSession with stable identifiers",
+    "priority": "P0",
+    "after": [
+      "T03-012"
+    ]
+  },
+  {
+    "id": "T04-002",
+    "path": "tasks/04-background-execution/T04-002.md",
+    "objective": "Reconnect system-owned tasks on app launch",
+    "priority": "P0",
+    "after": [
+      "T04-001"
+    ]
+  },
+  {
+    "id": "T04-003",
+    "path": "tasks/04-background-execution/T04-003.md",
+    "objective": "Handle background session completion callbacks",
+    "priority": "P0",
+    "after": [
+      "T04-002"
+    ]
+  },
+  {
+    "id": "T04-004",
+    "path": "tasks/04-background-execution/T04-004.md",
+    "objective": "Persist task-to-segment mappings before scheduling",
+    "priority": "P0",
+    "after": [
+      "T04-003"
+    ]
+  },
+  {
+    "id": "T04-005",
+    "path": "tasks/04-background-execution/T04-005.md",
+    "objective": "Implement background range requests where supported",
+    "priority": "P0",
+    "after": [
+      "T04-004"
+    ]
+  },
+  {
+    "id": "T04-006",
+    "path": "tasks/04-background-execution/T04-006.md",
+    "objective": "Reconcile foreground and background ownership safely",
+    "priority": "P0",
+    "after": [
+      "T04-005"
+    ]
+  },
+  {
+    "id": "T04-007",
+    "path": "tasks/04-background-execution/T04-007.md",
+    "objective": "Handle app suspension and screen locking",
+    "priority": "P0",
+    "after": [
+      "T04-006"
+    ]
+  },
+  {
+    "id": "T04-008",
+    "path": "tasks/04-background-execution/T04-008.md",
+    "objective": "Handle system termination and relaunch",
+    "priority": "P0",
+    "after": [
+      "T04-007"
+    ]
+  },
+  {
+    "id": "T04-009",
+    "path": "tasks/04-background-execution/T04-009.md",
+    "objective": "Document force quit and reboot limitations",
+    "priority": "P0",
+    "after": [
+      "T04-008"
+    ]
+  },
+  {
+    "id": "T04-010",
+    "path": "tasks/04-background-execution/T04-010.md",
+    "objective": "Integrate BGTaskScheduler and BGProcessingTask",
+    "priority": "P0",
+    "after": [
+      "T04-009"
+    ]
+  },
+  {
+    "id": "T04-011",
+    "path": "tasks/04-background-execution/T04-011.md",
+    "objective": "Evaluate BGAppRefreshTask and BGContinuedProcessingTask availability",
+    "priority": "P0",
+    "after": [
+      "T04-010"
+    ]
+  },
+  {
+    "id": "T04-012",
+    "path": "tasks/04-background-execution/T04-012.md",
+    "objective": "Deliver local completion and failure notifications",
+    "priority": "P0",
+    "after": [
+      "T04-011"
+    ]
+  },
+  {
+    "id": "T04-013",
+    "path": "tasks/04-background-execution/T04-013.md",
+    "objective": "Test network transitions during background transfers",
+    "priority": "P0",
+    "after": [
+      "T04-012"
+    ]
+  },
+  {
+    "id": "T04-014",
+    "path": "tasks/04-background-execution/T04-014.md",
+    "objective": "Validate background media transfer with supported APIs",
+    "priority": "P0",
+    "after": [
+      "T04-013"
+    ]
+  },
+  {
+    "id": "T05-001",
+    "path": "tasks/05-queues/T05-001.md",
+    "objective": "Create named persistent queues",
+    "priority": "P1",
+    "after": [
+      "T04-014"
+    ]
+  },
+  {
+    "id": "T05-002",
+    "path": "tasks/05-queues/T05-002.md",
+    "objective": "Move downloads between queues",
+    "priority": "P1",
+    "after": [
+      "T05-001"
+    ]
+  },
+  {
+    "id": "T05-003",
+    "path": "tasks/05-queues/T05-003.md",
+    "objective": "Implement manual ordering and priority levels",
+    "priority": "P1",
+    "after": [
+      "T05-002"
+    ]
+  },
+  {
+    "id": "T05-004",
+    "path": "tasks/05-queues/T05-004.md",
+    "objective": "Start pause and resume individual queues",
+    "priority": "P1",
+    "after": [
+      "T05-003"
+    ]
+  },
+  {
+    "id": "T05-005",
+    "path": "tasks/05-queues/T05-005.md",
+    "objective": "Configure per-queue concurrent download limits",
+    "priority": "P1",
+    "after": [
+      "T05-004"
+    ]
+  },
+  {
+    "id": "T05-006",
+    "path": "tasks/05-queues/T05-006.md",
+    "objective": "Implement fair scheduling and prevent starvation",
+    "priority": "P1",
+    "after": [
+      "T05-005"
+    ]
+  },
+  {
+    "id": "T05-007",
+    "path": "tasks/05-queues/T05-007.md",
+    "objective": "Support task dependencies and separate sync queues",
+    "priority": "P1",
+    "after": [
+      "T05-006"
+    ]
+  },
+  {
+    "id": "T05-008",
+    "path": "tasks/05-queues/T05-008.md",
+    "objective": "Import and export queue definitions",
+    "priority": "P1",
+    "after": [
+      "T05-007"
+    ]
+  },
+  {
+    "id": "T05-009",
+    "path": "tasks/05-queues/T05-009.md",
+    "objective": "Implement global pause and resume",
+    "priority": "P1",
+    "after": [
+      "T05-008"
+    ]
+  },
+  {
+    "id": "T05-010",
+    "path": "tasks/05-queues/T05-010.md",
+    "objective": "Persist independent queue settings",
+    "priority": "P1",
+    "after": [
+      "T05-009"
+    ]
+  },
+  {
+    "id": "T06-001",
+    "path": "tasks/06-speed-control/T06-001.md",
+    "objective": "Implement foreground token bucket throttling",
+    "priority": "P1",
+    "after": [
+      "T05-010"
+    ]
+  },
+  {
+    "id": "T06-002",
+    "path": "tasks/06-speed-control/T06-002.md",
+    "objective": "Configure per-file queue and global speed limits",
+    "priority": "P1",
+    "after": [
+      "T06-001"
+    ]
+  },
+  {
+    "id": "T06-003",
+    "path": "tasks/06-speed-control/T06-003.md",
+    "objective": "Track daily weekly and monthly app data usage",
+    "priority": "P1",
+    "after": [
+      "T06-002"
+    ]
+  },
+  {
+    "id": "T06-004",
+    "path": "tasks/06-speed-control/T06-004.md",
+    "objective": "Enforce configurable data quotas",
+    "priority": "P1",
+    "after": [
+      "T06-003"
+    ]
+  },
+  {
+    "id": "T06-005",
+    "path": "tasks/06-speed-control/T06-005.md",
+    "objective": "Monitor network changes with NWPathMonitor",
+    "priority": "P1",
+    "after": [
+      "T06-004"
+    ]
+  },
+  {
+    "id": "T06-006",
+    "path": "tasks/06-speed-control/T06-006.md",
+    "objective": "Implement Wi-Fi only and cellular policies",
+    "priority": "P1",
+    "after": [
+      "T06-005"
+    ]
+  },
+  {
+    "id": "T06-007",
+    "path": "tasks/06-speed-control/T06-007.md",
+    "objective": "Respect constrained and expensive network settings",
+    "priority": "P1",
+    "after": [
+      "T06-006"
+    ]
+  },
+  {
+    "id": "T06-008",
+    "path": "tasks/06-speed-control/T06-008.md",
+    "objective": "Implement battery data saving maximum and adaptive profiles",
+    "priority": "P1",
+    "after": [
+      "T06-007"
+    ]
+  },
+  {
+    "id": "T06-009",
+    "path": "tasks/06-speed-control/T06-009.md",
+    "objective": "Detect throughput bottlenecks",
+    "priority": "P1",
+    "after": [
+      "T06-008"
+    ]
+  },
+  {
+    "id": "T06-010",
+    "path": "tasks/06-speed-control/T06-010.md",
+    "objective": "Document background throttling limitations",
+    "priority": "P1",
+    "after": [
+      "T06-009"
+    ]
+  },
+  {
+    "id": "T07-001",
+    "path": "tasks/07-file-management/T07-001.md",
+    "objective": "Implement automatic and custom file categories",
+    "priority": "P1",
+    "after": [
+      "T06-010"
+    ]
+  },
+  {
+    "id": "T07-002",
+    "path": "tasks/07-file-management/T07-002.md",
+    "objective": "Configure save paths and temporary storage",
+    "priority": "P1",
+    "after": [
+      "T07-001"
+    ]
+  },
+  {
+    "id": "T07-003",
+    "path": "tasks/07-file-management/T07-003.md",
+    "objective": "Integrate Files and document picker",
+    "priority": "P1",
+    "after": [
+      "T07-002"
+    ]
+  },
+  {
+    "id": "T07-004",
+    "path": "tasks/07-file-management/T07-004.md",
+    "objective": "Persist authorized security-scoped access",
+    "priority": "P1",
+    "after": [
+      "T07-003"
+    ]
+  },
+  {
+    "id": "T07-005",
+    "path": "tasks/07-file-management/T07-005.md",
+    "objective": "Support external storage and file providers",
+    "priority": "P1",
+    "after": [
+      "T07-004"
+    ]
+  },
+  {
+    "id": "T07-006",
+    "path": "tasks/07-file-management/T07-006.md",
+    "objective": "Implement rename copy move delete and folders",
+    "priority": "P1",
+    "after": [
+      "T07-005"
+    ]
+  },
+  {
+    "id": "T07-007",
+    "path": "tasks/07-file-management/T07-007.md",
+    "objective": "Implement multi-selection and drag and drop",
+    "priority": "P1",
+    "after": [
+      "T07-006"
+    ]
+  },
+  {
+    "id": "T07-008",
+    "path": "tasks/07-file-management/T07-008.md",
+    "objective": "Implement file properties search sort and filters",
+    "priority": "P1",
+    "after": [
+      "T07-007"
+    ]
+  },
+  {
+    "id": "T07-009",
+    "path": "tasks/07-file-management/T07-009.md",
+    "objective": "Maintain download history",
+    "priority": "P1",
+    "after": [
+      "T07-008"
+    ]
+  },
+  {
+    "id": "T07-010",
+    "path": "tasks/07-file-management/T07-010.md",
+    "objective": "Integrate Quick Look and media previews",
+    "priority": "P1",
+    "after": [
+      "T07-009"
+    ]
+  },
+  {
+    "id": "T07-011",
+    "path": "tasks/07-file-management/T07-011.md",
+    "objective": "Preview remote ZIP directory using supported ranges",
+    "priority": "P1",
+    "after": [
+      "T07-010"
+    ]
+  },
+  {
+    "id": "T07-012",
+    "path": "tasks/07-file-management/T07-012.md",
+    "objective": "Extract and create supported archives safely",
+    "priority": "P1",
+    "after": [
+      "T07-011"
+    ]
+  },
+  {
+    "id": "T07-013",
+    "path": "tasks/07-file-management/T07-013.md",
+    "objective": "Calculate SHA-256 SHA-512 and legacy MD5",
+    "priority": "P1",
+    "after": [
+      "T07-012"
+    ]
+  },
+  {
+    "id": "T07-014",
+    "path": "tasks/07-file-management/T07-014.md",
+    "objective": "Detect duplicate files and filename conflicts",
+    "priority": "P1",
+    "after": [
+      "T07-013"
+    ]
+  },
+  {
+    "id": "T07-015",
+    "path": "tasks/07-file-management/T07-015.md",
+    "objective": "Track disk usage and safely clean temporary files",
+    "priority": "P1",
+    "after": [
+      "T07-014"
+    ]
+  },
+  {
+    "id": "T07-016",
+    "path": "tasks/07-file-management/T07-016.md",
+    "objective": "Share and open completed files in other apps",
+    "priority": "P1",
+    "after": [
+      "T07-015"
+    ]
+  },
+  {
+    "id": "T07-017",
+    "path": "tasks/07-file-management/T07-017.md",
+    "objective": "Implement configurable classification rules",
+    "priority": "P1",
+    "after": [
+      "T07-016"
+    ]
+  },
+  {
+    "id": "T08-001",
+    "path": "tasks/08-authentication/T08-001.md",
+    "objective": "Store credentials and tokens in Keychain",
+    "priority": "P1",
+    "after": [
+      "T07-017"
+    ]
+  },
+  {
+    "id": "T08-002",
+    "path": "tasks/08-authentication/T08-002.md",
+    "objective": "Implement per-origin authentication profiles",
+    "priority": "P1",
+    "after": [
+      "T08-001"
+    ]
+  },
+  {
+    "id": "T08-003",
+    "path": "tasks/08-authentication/T08-003.md",
+    "objective": "Support Basic and Digest authentication",
+    "priority": "P1",
+    "after": [
+      "T08-002"
+    ]
+  },
+  {
+    "id": "T08-004",
+    "path": "tasks/08-authentication/T08-004.md",
+    "objective": "Evaluate NTLM Kerberos and Negotiate support",
+    "priority": "P1",
+    "after": [
+      "T08-003"
+    ]
+  },
+  {
+    "id": "T08-005",
+    "path": "tasks/08-authentication/T08-005.md",
+    "objective": "Support bearer tokens API keys and OAuth flows",
+    "priority": "P1",
+    "after": [
+      "T08-004"
+    ]
+  },
+  {
+    "id": "T08-006",
+    "path": "tasks/08-authentication/T08-006.md",
+    "objective": "Support custom headers User-Agent and Referer",
+    "priority": "P1",
+    "after": [
+      "T08-005"
+    ]
+  },
+  {
+    "id": "T08-007",
+    "path": "tasks/08-authentication/T08-007.md",
+    "objective": "Transfer authorized browser cookies safely",
+    "priority": "P1",
+    "after": [
+      "T08-006"
+    ]
+  },
+  {
+    "id": "T08-008",
+    "path": "tasks/08-authentication/T08-008.md",
+    "objective": "Refresh expired sessions and signed URLs",
+    "priority": "P1",
+    "after": [
+      "T08-007"
+    ]
+  },
+  {
+    "id": "T08-009",
+    "path": "tasks/08-authentication/T08-009.md",
+    "objective": "Manage proxy credentials",
+    "priority": "P1",
+    "after": [
+      "T08-008"
+    ]
+  },
+  {
+    "id": "T08-010",
+    "path": "tasks/08-authentication/T08-010.md",
+    "objective": "Delete saved credentials and sessions",
+    "priority": "P1",
+    "after": [
+      "T08-009"
+    ]
+  },
+  {
+    "id": "T08-011",
+    "path": "tasks/08-authentication/T08-011.md",
+    "objective": "Prevent credential leakage across redirects",
+    "priority": "P1",
+    "after": [
+      "T08-010"
+    ]
+  },
+  {
+    "id": "T09-001",
+    "path": "tasks/09-security/T09-001.md",
+    "objective": "Enforce TLS certificate validation and secure defaults",
+    "priority": "P1",
+    "after": [
+      "T08-011"
+    ]
+  },
+  {
+    "id": "T09-002",
+    "path": "tasks/09-security/T09-002.md",
+    "objective": "Sanitize filenames and prevent path traversal",
+    "priority": "P1",
+    "after": [
+      "T09-001"
+    ]
+  },
+  {
+    "id": "T09-003",
+    "path": "tasks/09-security/T09-003.md",
+    "objective": "Prevent Zip Slip and archive bombs",
+    "priority": "P1",
+    "after": [
+      "T09-002"
+    ]
+  },
+  {
+    "id": "T09-004",
+    "path": "tasks/09-security/T09-004.md",
+    "objective": "Restrict writes to authorized locations",
+    "priority": "P1",
+    "after": [
+      "T09-003"
+    ]
+  },
+  {
+    "id": "T09-005",
+    "path": "tasks/09-security/T09-005.md",
+    "objective": "Verify reference hashes and digital signatures",
+    "priority": "P1",
+    "after": [
+      "T09-004"
+    ]
+  },
+  {
+    "id": "T09-006",
+    "path": "tasks/09-security/T09-006.md",
+    "objective": "Evaluate supported malware scanning integrations",
+    "priority": "P1",
+    "after": [
+      "T09-005"
+    ]
+  },
+  {
+    "id": "T09-007",
+    "path": "tasks/09-security/T09-007.md",
+    "objective": "Offer consent-based external reputation checks",
+    "priority": "P1",
+    "after": [
+      "T09-006"
+    ]
+  },
+  {
+    "id": "T09-008",
+    "path": "tasks/09-security/T09-008.md",
+    "objective": "Redact secrets in logs and diagnostic exports",
+    "priority": "P1",
+    "after": [
+      "T09-007"
+    ]
+  },
+  {
+    "id": "T09-009",
+    "path": "tasks/09-security/T09-009.md",
+    "objective": "Review dependency licenses and vulnerabilities",
+    "priority": "P1",
+    "after": [
+      "T09-008"
+    ]
+  },
+  {
+    "id": "T09-010",
+    "path": "tasks/09-security/T09-010.md",
+    "objective": "Protect local API with authentication and request validation",
+    "priority": "P1",
+    "after": [
+      "T09-009"
+    ]
+  },
+  {
+    "id": "T09-011",
+    "path": "tasks/09-security/T09-011.md",
+    "objective": "Prevent unauthorized file access and SSRF through remote interfaces",
+    "priority": "P1",
+    "after": [
+      "T09-010"
+    ]
+  },
+  {
+    "id": "T09-012",
+    "path": "tasks/09-security/T09-012.md",
+    "objective": "Document privacy and consent policies",
+    "priority": "P1",
+    "after": [
+      "T09-011"
+    ]
+  },
+  {
+    "id": "T10-001",
+    "path": "tasks/10-browser/T10-001.md",
+    "objective": "Build WKWebView browser navigation",
+    "priority": "P1",
+    "after": [
+      "T09-012"
+    ]
+  },
+  {
+    "id": "T10-002",
+    "path": "tasks/10-browser/T10-002.md",
+    "objective": "Implement tabs bookmarks and history",
+    "priority": "P1",
+    "after": [
+      "T10-001"
+    ]
+  },
+  {
+    "id": "T10-003",
+    "path": "tasks/10-browser/T10-003.md",
+    "objective": "Implement private browsing and desktop user agent",
+    "priority": "P1",
+    "after": [
+      "T10-002"
+    ]
+  },
+  {
+    "id": "T10-004",
+    "path": "tasks/10-browser/T10-004.md",
+    "objective": "Detect downloadable responses and Content-Disposition",
+    "priority": "P1",
+    "after": [
+      "T10-003"
+    ]
+  },
+  {
+    "id": "T10-005",
+    "path": "tasks/10-browser/T10-005.md",
+    "objective": "Capture supported browser download events",
+    "priority": "P1",
+    "after": [
+      "T10-004"
+    ]
+  },
+  {
+    "id": "T10-006",
+    "path": "tasks/10-browser/T10-006.md",
+    "objective": "Extract accessible links and media candidates",
+    "priority": "P1",
+    "after": [
+      "T10-005"
+    ]
+  },
+  {
+    "id": "T10-007",
+    "path": "tasks/10-browser/T10-007.md",
+    "objective": "Implement safe JavaScript bridge",
+    "priority": "P1",
+    "after": [
+      "T10-006"
+    ]
+  },
+  {
+    "id": "T10-008",
+    "path": "tasks/10-browser/T10-008.md",
+    "objective": "Support clipboard link detection with consent",
+    "priority": "P1",
+    "after": [
+      "T10-007"
+    ]
+  },
+  {
+    "id": "T10-009",
+    "path": "tasks/10-browser/T10-009.md",
+    "objective": "Implement share extension link intake",
+    "priority": "P1",
+    "after": [
+      "T10-008"
+    ]
+  },
+  {
+    "id": "T10-010",
+    "path": "tasks/10-browser/T10-010.md",
+    "objective": "Evaluate Safari Web Extension integration",
+    "priority": "P1",
+    "after": [
+      "T10-009"
+    ]
+  },
+  {
+    "id": "T10-011",
+    "path": "tasks/10-browser/T10-011.md",
+    "objective": "Support custom URL schemes and Universal Links",
+    "priority": "P1",
+    "after": [
+      "T10-010"
+    ]
+  },
+  {
+    "id": "T10-012",
+    "path": "tasks/10-browser/T10-012.md",
+    "objective": "Implement extension and site inclusion exclusion filters",
+    "priority": "P1",
+    "after": [
+      "T10-011"
+    ]
+  },
+  {
+    "id": "T10-013",
+    "path": "tasks/10-browser/T10-013.md",
+    "objective": "Support keyboard shortcuts and manual download override",
+    "priority": "P1",
+    "after": [
+      "T10-012"
+    ]
+  },
+  {
+    "id": "T10-014",
+    "path": "tasks/10-browser/T10-014.md",
+    "objective": "Preserve authorized browser session context",
+    "priority": "P1",
+    "after": [
+      "T10-013"
+    ]
+  },
+  {
+    "id": "T10-015",
+    "path": "tasks/10-browser/T10-015.md",
+    "objective": "Handle redirect and intermediate download pages",
+    "priority": "P1",
+    "after": [
+      "T10-014"
+    ]
+  },
+  {
+    "id": "T11-001",
+    "path": "tasks/11-interface/T11-001.md",
+    "objective": "Build adaptive SwiftUI navigation for phone and tablet",
+    "priority": "P1",
+    "after": [
+      "T10-015"
+    ]
+  },
+  {
+    "id": "T11-002",
+    "path": "tasks/11-interface/T11-002.md",
+    "objective": "Build downloads list and detailed task view",
+    "priority": "P1",
+    "after": [
+      "T11-001"
+    ]
+  },
+  {
+    "id": "T11-003",
+    "path": "tasks/11-interface/T11-003.md",
+    "objective": "Display segment progress and active request states",
+    "priority": "P1",
+    "after": [
+      "T11-002"
+    ]
+  },
+  {
+    "id": "T11-004",
+    "path": "tasks/11-interface/T11-004.md",
+    "objective": "Display speed chart ETA size and resume support",
+    "priority": "P1",
+    "after": [
+      "T11-003"
+    ]
+  },
+  {
+    "id": "T11-005",
+    "path": "tasks/11-interface/T11-005.md",
+    "objective": "Build queue management and advanced settings screens",
+    "priority": "P1",
+    "after": [
+      "T11-004"
+    ]
+  },
+  {
+    "id": "T11-006",
+    "path": "tasks/11-interface/T11-006.md",
+    "objective": "Implement search filters sorting and context menus",
+    "priority": "P1",
+    "after": [
+      "T11-005"
+    ]
+  },
+  {
+    "id": "T11-007",
+    "path": "tasks/11-interface/T11-007.md",
+    "objective": "Implement list grid and table layouts",
+    "priority": "P1",
+    "after": [
+      "T11-006"
+    ]
+  },
+  {
+    "id": "T11-008",
+    "path": "tasks/11-interface/T11-008.md",
+    "objective": "Support light dark and system appearance",
+    "priority": "P1",
+    "after": [
+      "T11-007"
+    ]
+  },
+  {
+    "id": "T11-009",
+    "path": "tasks/11-interface/T11-009.md",
+    "objective": "Support Arabic English localization and RTL",
+    "priority": "P1",
+    "after": [
+      "T11-008"
+    ]
+  },
+  {
+    "id": "T11-010",
+    "path": "tasks/11-interface/T11-010.md",
+    "objective": "Support Dynamic Type and VoiceOver",
+    "priority": "P1",
+    "after": [
+      "T11-009"
+    ]
+  },
+  {
+    "id": "T11-011",
+    "path": "tasks/11-interface/T11-011.md",
+    "objective": "Support portrait landscape and resizable windows",
+    "priority": "P1",
+    "after": [
+      "T11-010"
+    ]
+  },
+  {
+    "id": "T11-012",
+    "path": "tasks/11-interface/T11-012.md",
+    "objective": "Support iPad multiwindow and multitasking",
+    "priority": "P1",
+    "after": [
+      "T11-011"
+    ]
+  },
+  {
+    "id": "T11-013",
+    "path": "tasks/11-interface/T11-013.md",
+    "objective": "Implement keyboard shortcuts and haptics",
+    "priority": "P1",
+    "after": [
+      "T11-012"
+    ]
+  },
+  {
+    "id": "T11-014",
+    "path": "tasks/11-interface/T11-014.md",
+    "objective": "Implement toolbar column theme and icon customization where supported",
+    "priority": "P1",
+    "after": [
+      "T11-013"
+    ]
+  },
+  {
+    "id": "T11-015",
+    "path": "tasks/11-interface/T11-015.md",
+    "objective": "Implement notification and sound settings",
+    "priority": "P1",
+    "after": [
+      "T11-014"
+    ]
+  },
+  {
+    "id": "T11-016",
+    "path": "tasks/11-interface/T11-016.md",
+    "objective": "Evaluate Live Activities Dynamic Island and widgets",
+    "priority": "P1",
+    "after": [
+      "T11-015"
+    ]
+  },
+  {
+    "id": "T11-017",
+    "path": "tasks/11-interface/T11-017.md",
+    "objective": "Optimize rendering for thousands of tasks",
+    "priority": "P1",
+    "after": [
+      "T11-016"
+    ]
+  },
+  {
+    "id": "T11-018",
+    "path": "tasks/11-interface/T11-018.md",
+    "objective": "Provide simple and advanced modes and actionable errors",
+    "priority": "P1",
+    "after": [
+      "T11-017"
+    ]
+  },
+  {
+    "id": "T12-001",
+    "path": "tasks/12-media/T12-001.md",
+    "objective": "Detect accessible direct media URLs and floating download action",
+    "priority": "P2",
+    "after": [
+      "T11-018"
+    ]
+  },
+  {
+    "id": "T12-002",
+    "path": "tasks/12-media/T12-002.md",
+    "objective": "List available media formats quality and bitrate",
+    "priority": "P2",
+    "after": [
+      "T12-001"
+    ]
+  },
+  {
+    "id": "T12-003",
+    "path": "tasks/12-media/T12-003.md",
+    "objective": "Support direct video and audio file downloads",
+    "priority": "P2",
+    "after": [
+      "T12-002"
+    ]
+  },
+  {
+    "id": "T12-004",
+    "path": "tasks/12-media/T12-004.md",
+    "objective": "Parse unprotected HLS master and media playlists",
+    "priority": "P2",
+    "after": [
+      "T12-003"
+    ]
+  },
+  {
+    "id": "T12-005",
+    "path": "tasks/12-media/T12-005.md",
+    "objective": "Parse unprotected DASH manifests",
+    "priority": "P2",
+    "after": [
+      "T12-004"
+    ]
+  },
+  {
+    "id": "T12-006",
+    "path": "tasks/12-media/T12-006.md",
+    "objective": "Select audio video and subtitle tracks",
+    "priority": "P2",
+    "after": [
+      "T12-005"
+    ]
+  },
+  {
+    "id": "T12-007",
+    "path": "tasks/12-media/T12-007.md",
+    "objective": "Download media segments concurrently with recovery",
+    "priority": "P2",
+    "after": [
+      "T12-006"
+    ]
+  },
+  {
+    "id": "T12-008",
+    "path": "tasks/12-media/T12-008.md",
+    "objective": "Merge supported audio and video tracks",
+    "priority": "P2",
+    "after": [
+      "T12-007"
+    ]
+  },
+  {
+    "id": "T12-009",
+    "path": "tasks/12-media/T12-009.md",
+    "objective": "Support audio-only video-only and subtitles",
+    "priority": "P2",
+    "after": [
+      "T12-008"
+    ]
+  },
+  {
+    "id": "T12-010",
+    "path": "tasks/12-media/T12-010.md",
+    "objective": "Estimate media size when metadata permits",
+    "priority": "P2",
+    "after": [
+      "T12-009"
+    ]
+  },
+  {
+    "id": "T12-011",
+    "path": "tasks/12-media/T12-011.md",
+    "objective": "Integrate AVFoundation and compatible licensed libraries",
+    "priority": "P2",
+    "after": [
+      "T12-010"
+    ]
+  },
+  {
+    "id": "T12-012",
+    "path": "tasks/12-media/T12-012.md",
+    "objective": "Verify output media integrity and preview playback",
+    "priority": "P2",
+    "after": [
+      "T12-011"
+    ]
+  },
+  {
+    "id": "T12-013",
+    "path": "tasks/12-media/T12-013.md",
+    "objective": "Reject DRM-protected or unauthorized content",
+    "priority": "P2",
+    "after": [
+      "T12-012"
+    ]
+  },
+  {
+    "id": "T13-001",
+    "path": "tasks/13-scheduler/T13-001.md",
+    "objective": "Persist start stop and weekly recurring schedules",
+    "priority": "P2",
+    "after": [
+      "T12-013"
+    ]
+  },
+  {
+    "id": "T13-002",
+    "path": "tasks/13-scheduler/T13-002.md",
+    "objective": "Implement scheduled queue execution",
+    "priority": "P2",
+    "after": [
+      "T13-001"
+    ]
+  },
+  {
+    "id": "T13-003",
+    "path": "tasks/13-scheduler/T13-003.md",
+    "objective": "Implement periodic file synchronization with validators",
+    "priority": "P2",
+    "after": [
+      "T13-002"
+    ]
+  },
+  {
+    "id": "T13-004",
+    "path": "tasks/13-scheduler/T13-004.md",
+    "objective": "Apply Wi-Fi charging battery and disk conditions",
+    "priority": "P2",
+    "after": [
+      "T13-003"
+    ]
+  },
+  {
+    "id": "T13-005",
+    "path": "tasks/13-scheduler/T13-005.md",
+    "objective": "Integrate system background scheduling with best-effort timing",
+    "priority": "P2",
+    "after": [
+      "T13-004"
+    ]
+  },
+  {
+    "id": "T13-006",
+    "path": "tasks/13-scheduler/T13-006.md",
+    "objective": "Notify schedule start completion and failure",
+    "priority": "P2",
+    "after": [
+      "T13-005"
+    ]
+  },
+  {
+    "id": "T13-007",
+    "path": "tasks/13-scheduler/T13-007.md",
+    "objective": "Evaluate shutdown and network disconnect availability and document limits",
+    "priority": "P2",
+    "after": [
+      "T13-006"
+    ]
+  },
+  {
+    "id": "T14-001",
+    "path": "tasks/14-site-grabber/T14-001.md",
+    "objective": "Implement bounded authorized website crawling",
+    "priority": "P2",
+    "after": [
+      "T13-007"
+    ]
+  },
+  {
+    "id": "T14-002",
+    "path": "tasks/14-site-grabber/T14-002.md",
+    "objective": "Extract HTML CSS JavaScript images audio video and documents",
+    "priority": "P2",
+    "after": [
+      "T14-001"
+    ]
+  },
+  {
+    "id": "T14-003",
+    "path": "tasks/14-site-grabber/T14-003.md",
+    "objective": "Resolve relative URLs and deduplicate resources",
+    "priority": "P2",
+    "after": [
+      "T14-002"
+    ]
+  },
+  {
+    "id": "T14-004",
+    "path": "tasks/14-site-grabber/T14-004.md",
+    "objective": "Enforce depth domain path extension size and count filters",
+    "priority": "P2",
+    "after": [
+      "T14-003"
+    ]
+  },
+  {
+    "id": "T14-005",
+    "path": "tasks/14-site-grabber/T14-005.md",
+    "objective": "Prevent crawl loops and respect server limits",
+    "priority": "P2",
+    "after": [
+      "T14-004"
+    ]
+  },
+  {
+    "id": "T14-006",
+    "path": "tasks/14-site-grabber/T14-006.md",
+    "objective": "Preserve directory structure and rewrite offline links",
+    "priority": "P2",
+    "after": [
+      "T14-005"
+    ]
+  },
+  {
+    "id": "T14-007",
+    "path": "tasks/14-site-grabber/T14-007.md",
+    "objective": "Persist crawl projects and resume interrupted crawls",
+    "priority": "P2",
+    "after": [
+      "T14-006"
+    ]
+  },
+  {
+    "id": "T14-008",
+    "path": "tasks/14-site-grabber/T14-008.md",
+    "objective": "Implement differential updates and scheduled refresh",
+    "priority": "P2",
+    "after": [
+      "T14-007"
+    ]
+  },
+  {
+    "id": "T14-009",
+    "path": "tasks/14-site-grabber/T14-009.md",
+    "objective": "Provide offline preview and resource selection",
+    "priority": "P2",
+    "after": [
+      "T14-008"
+    ]
+  },
+  {
+    "id": "T15-001",
+    "path": "tasks/15-batch/T15-001.md",
+    "objective": "Parse multiline and clipboard URLs",
+    "priority": "P2",
+    "after": [
+      "T14-009"
+    ]
+  },
+  {
+    "id": "T15-002",
+    "path": "tasks/15-batch/T15-002.md",
+    "objective": "Import and export TXT CSV and JSON lists",
+    "priority": "P2",
+    "after": [
+      "T15-001"
+    ]
+  },
+  {
+    "id": "T15-003",
+    "path": "tasks/15-batch/T15-003.md",
+    "objective": "Extract URLs from supported pages and documents",
+    "priority": "P2",
+    "after": [
+      "T15-002"
+    ]
+  },
+  {
+    "id": "T15-004",
+    "path": "tasks/15-batch/T15-004.md",
+    "objective": "Generate numeric alphabetic patterns with zero padding",
+    "priority": "P2",
+    "after": [
+      "T15-003"
+    ]
+  },
+  {
+    "id": "T15-005",
+    "path": "tasks/15-batch/T15-005.md",
+    "objective": "Validate deduplicate and preview batch links",
+    "priority": "P2",
+    "after": [
+      "T15-004"
+    ]
+  },
+  {
+    "id": "T15-006",
+    "path": "tasks/15-batch/T15-006.md",
+    "objective": "Apply queue category and save path to batch",
+    "priority": "P2",
+    "after": [
+      "T15-005"
+    ]
+  },
+  {
+    "id": "T15-007",
+    "path": "tasks/15-batch/T15-007.md",
+    "objective": "Create thousands of tasks without blocking UI",
+    "priority": "P2",
+    "after": [
+      "T15-006"
+    ]
+  },
+  {
+    "id": "T15-008",
+    "path": "tasks/15-batch/T15-008.md",
+    "objective": "Save reusable batch definitions",
+    "priority": "P2",
+    "after": [
+      "T15-007"
+    ]
+  },
+  {
+    "id": "T16-001",
+    "path": "tasks/16-protocols/T16-001.md",
+    "objective": "Define protocol adapter interface and capability flags",
+    "priority": "P2",
+    "after": [
+      "T15-008"
+    ]
+  },
+  {
+    "id": "T16-002",
+    "path": "tasks/16-protocols/T16-002.md",
+    "objective": "Implement HTTP HTTPS adapter with redirects and custom headers",
+    "priority": "P2",
+    "after": [
+      "T16-001"
+    ]
+  },
+  {
+    "id": "T16-003",
+    "path": "tasks/16-protocols/T16-003.md",
+    "objective": "Verify IPv4 IPv6 DNS and TLS behavior",
+    "priority": "P2",
+    "after": [
+      "T16-002"
+    ]
+  },
+  {
+    "id": "T16-004",
+    "path": "tasks/16-protocols/T16-004.md",
+    "objective": "Evaluate HTTP HTTPS and SOCKS proxy support",
+    "priority": "P2",
+    "after": [
+      "T16-003"
+    ]
+  },
+  {
+    "id": "T16-005",
+    "path": "tasks/16-protocols/T16-005.md",
+    "objective": "Implement FTP adapter where feasible",
+    "priority": "P2",
+    "after": [
+      "T16-004"
+    ]
+  },
+  {
+    "id": "T16-006",
+    "path": "tasks/16-protocols/T16-006.md",
+    "objective": "Implement FTPS adapter with certificate validation",
+    "priority": "P2",
+    "after": [
+      "T16-005"
+    ]
+  },
+  {
+    "id": "T16-007",
+    "path": "tasks/16-protocols/T16-007.md",
+    "objective": "Implement SFTP with host key verification",
+    "priority": "P2",
+    "after": [
+      "T16-006"
+    ]
+  },
+  {
+    "id": "T16-008",
+    "path": "tasks/16-protocols/T16-008.md",
+    "objective": "Implement WebDAV browsing and downloads",
+    "priority": "P2",
+    "after": [
+      "T16-007"
+    ]
+  },
+  {
+    "id": "T16-009",
+    "path": "tasks/16-protocols/T16-009.md",
+    "objective": "Evaluate legacy MMS feasibility",
+    "priority": "P2",
+    "after": [
+      "T16-008"
+    ]
+  },
+  {
+    "id": "T16-010",
+    "path": "tasks/16-protocols/T16-010.md",
+    "objective": "Support protocol-specific resume and directory listing",
+    "priority": "P2",
+    "after": [
+      "T16-009"
+    ]
+  },
+  {
+    "id": "T16-011",
+    "path": "tasks/16-protocols/T16-011.md",
+    "objective": "Test actual protocol support and hide unavailable options",
+    "priority": "P2",
+    "after": [
+      "T16-010"
+    ]
+  },
+  {
+    "id": "T17-001",
+    "path": "tasks/17-universal-sources/T17-001.md",
+    "objective": "Define generic source adapter and capability discovery",
+    "priority": "P2",
+    "after": [
+      "T16-011"
+    ]
+  },
+  {
+    "id": "T17-002",
+    "path": "tasks/17-universal-sources/T17-002.md",
+    "objective": "Support direct temporary signed and authenticated links",
+    "priority": "P2",
+    "after": [
+      "T17-001"
+    ]
+  },
+  {
+    "id": "T17-003",
+    "path": "tasks/17-universal-sources/T17-003.md",
+    "objective": "Support authorized repository and directory listings",
+    "priority": "P2",
+    "after": [
+      "T17-002"
+    ]
+  },
+  {
+    "id": "T17-004",
+    "path": "tasks/17-universal-sources/T17-004.md",
+    "objective": "Download selected or complete directory trees",
+    "priority": "P2",
+    "after": [
+      "T17-003"
+    ]
+  },
+  {
+    "id": "T17-005",
+    "path": "tasks/17-universal-sources/T17-005.md",
+    "objective": "Parse generic manifest and index dependencies",
+    "priority": "P2",
+    "after": [
+      "T17-004"
+    ]
+  },
+  {
+    "id": "T17-006",
+    "path": "tasks/17-universal-sources/T17-006.md",
+    "objective": "Support revision branch and version selection where exposed",
+    "priority": "P2",
+    "after": [
+      "T17-005"
+    ]
+  },
+  {
+    "id": "T17-007",
+    "path": "tasks/17-universal-sources/T17-007.md",
+    "objective": "Display remote file sizes and reference hashes",
+    "priority": "P2",
+    "after": [
+      "T17-006"
+    ]
+  },
+  {
+    "id": "T17-008",
+    "path": "tasks/17-universal-sources/T17-008.md",
+    "objective": "Support authorized cloud storage through public interfaces",
+    "priority": "P2",
+    "after": [
+      "T17-007"
+    ]
+  },
+  {
+    "id": "T17-009",
+    "path": "tasks/17-universal-sources/T17-009.md",
+    "objective": "Support local and remote file servers",
+    "priority": "P2",
+    "after": [
+      "T17-008"
+    ]
+  },
+  {
+    "id": "T17-010",
+    "path": "tasks/17-universal-sources/T17-010.md",
+    "objective": "Verify identical content before combining mirror ranges",
+    "priority": "P2",
+    "after": [
+      "T17-009"
+    ]
+  },
+  {
+    "id": "T17-011",
+    "path": "tasks/17-universal-sources/T17-011.md",
+    "objective": "Ensure core works without mandatory external services",
+    "priority": "P2",
+    "after": [
+      "T17-010"
+    ]
+  },
+  {
+    "id": "T18-001",
+    "path": "tasks/18-system-integration/T18-001.md",
+    "objective": "Implement App Intents and Shortcuts actions",
+    "priority": "P2",
+    "after": [
+      "T17-011"
+    ]
+  },
+  {
+    "id": "T18-002",
+    "path": "tasks/18-system-integration/T18-002.md",
+    "objective": "Evaluate Siri integration",
+    "priority": "P2",
+    "after": [
+      "T18-001"
+    ]
+  },
+  {
+    "id": "T18-003",
+    "path": "tasks/18-system-integration/T18-003.md",
+    "objective": "Configure app groups for extensions",
+    "priority": "P2",
+    "after": [
+      "T18-002"
+    ]
+  },
+  {
+    "id": "T18-004",
+    "path": "tasks/18-system-integration/T18-004.md",
+    "objective": "Integrate share sheet and external link intake",
+    "priority": "P2",
+    "after": [
+      "T18-003"
+    ]
+  },
+  {
+    "id": "T18-005",
+    "path": "tasks/18-system-integration/T18-005.md",
+    "objective": "Implement import export and backup restore settings",
+    "priority": "P2",
+    "after": [
+      "T18-004"
+    ]
+  },
+  {
+    "id": "T18-006",
+    "path": "tasks/18-system-integration/T18-006.md",
+    "objective": "Evaluate startup CLI scripting and update mechanisms within OS limits",
+    "priority": "P2",
+    "after": [
+      "T18-005"
+    ]
+  },
+  {
+    "id": "T18-007",
+    "path": "tasks/18-system-integration/T18-007.md",
+    "objective": "Implement local notifications and file opening integration",
+    "priority": "P2",
+    "after": [
+      "T18-006"
+    ]
+  },
+  {
+    "id": "T19-001",
+    "path": "tasks/19-remote-api/T19-001.md",
+    "objective": "Define versioned REST API and OpenAPI contract",
+    "priority": "P2",
+    "after": [
+      "T18-007"
+    ]
+  },
+  {
+    "id": "T19-002",
+    "path": "tasks/19-remote-api/T19-002.md",
+    "objective": "Implement authenticated task creation and status endpoints",
+    "priority": "P2",
+    "after": [
+      "T19-001"
+    ]
+  },
+  {
+    "id": "T19-003",
+    "path": "tasks/19-remote-api/T19-003.md",
+    "objective": "Implement pause resume delete and queue endpoints",
+    "priority": "P2",
+    "after": [
+      "T19-002"
+    ]
+  },
+  {
+    "id": "T19-004",
+    "path": "tasks/19-remote-api/T19-004.md",
+    "objective": "Implement speed settings and statistics endpoints",
+    "priority": "P2",
+    "after": [
+      "T19-003"
+    ]
+  },
+  {
+    "id": "T19-005",
+    "path": "tasks/19-remote-api/T19-005.md",
+    "objective": "Implement rate limits and safe local binding",
+    "priority": "P2",
+    "after": [
+      "T19-004"
+    ]
+  },
+  {
+    "id": "T19-006",
+    "path": "tasks/19-remote-api/T19-006.md",
+    "objective": "Test API authorization and malformed inputs",
+    "priority": "P2",
+    "after": [
+      "T19-005"
+    ]
+  },
+  {
+    "id": "T19-007",
+    "path": "tasks/19-remote-api/T19-007.md",
+    "objective": "Evaluate webhooks and background server limitations",
+    "priority": "P2",
+    "after": [
+      "T19-006"
+    ]
+  },
+  {
+    "id": "T20-001",
+    "path": "tasks/20-advanced/T20-001.md",
+    "objective": "Evaluate licensed BitTorrent library and platform constraints",
+    "priority": "P3",
+    "after": [
+      "T19-007"
+    ]
+  },
+  {
+    "id": "T20-002",
+    "path": "tasks/20-advanced/T20-002.md",
+    "objective": "Implement torrent and magnet metadata intake",
+    "priority": "P3",
+    "after": [
+      "T20-001"
+    ]
+  },
+  {
+    "id": "T20-003",
+    "path": "tasks/20-advanced/T20-003.md",
+    "objective": "Implement torrent file selection and piece verification",
+    "priority": "P3",
+    "after": [
+      "T20-002"
+    ]
+  },
+  {
+    "id": "T20-004",
+    "path": "tasks/20-advanced/T20-004.md",
+    "objective": "Implement tracker DHT peer exchange and peer management where supported",
+    "priority": "P3",
+    "after": [
+      "T20-003"
+    ]
+  },
+  {
+    "id": "T20-005",
+    "path": "tasks/20-advanced/T20-005.md",
+    "objective": "Implement torrent speed limits and resume state",
+    "priority": "P3",
+    "after": [
+      "T20-004"
+    ]
+  },
+  {
+    "id": "T20-006",
+    "path": "tasks/20-advanced/T20-006.md",
+    "objective": "Build responsive authenticated web dashboard",
+    "priority": "P3",
+    "after": [
+      "T20-005"
+    ]
+  },
+  {
+    "id": "T20-007",
+    "path": "tasks/20-advanced/T20-007.md",
+    "objective": "Display live download and resource statistics",
+    "priority": "P3",
+    "after": [
+      "T20-006"
+    ]
+  },
+  {
+    "id": "T20-008",
+    "path": "tasks/20-advanced/T20-008.md",
+    "objective": "Implement remote device pairing and local discovery",
+    "priority": "P3",
+    "after": [
+      "T20-007"
+    ]
+  },
+  {
+    "id": "T20-009",
+    "path": "tasks/20-advanced/T20-009.md",
+    "objective": "Evaluate secure external remote access with explicit opt-in",
+    "priority": "P3",
+    "after": [
+      "T20-008"
+    ]
+  },
+  {
+    "id": "T20-010",
+    "path": "tasks/20-advanced/T20-010.md",
+    "objective": "Design authorized distributed range coordination",
+    "priority": "P3",
+    "after": [
+      "T20-009"
+    ]
+  },
+  {
+    "id": "T20-011",
+    "path": "tasks/20-advanced/T20-011.md",
+    "objective": "Implement distributed integrity checks and recovery",
+    "priority": "P3",
+    "after": [
+      "T20-010"
+    ]
+  },
+  {
+    "id": "T20-012",
+    "path": "tasks/20-advanced/T20-012.md",
+    "objective": "Implement intelligent file classification with deterministic fallback",
+    "priority": "P3",
+    "after": [
+      "T20-011"
+    ]
+  },
+  {
+    "id": "T20-013",
+    "path": "tasks/20-advanced/T20-013.md",
+    "objective": "Implement network diagnostics and connection recommendations",
+    "priority": "P3",
+    "after": [
+      "T20-012"
+    ]
+  },
+  {
+    "id": "T20-014",
+    "path": "tasks/20-advanced/T20-014.md",
+    "objective": "Implement natural language download management with confirmation",
+    "priority": "P3",
+    "after": [
+      "T20-013"
+    ]
+  },
+  {
+    "id": "T20-015",
+    "path": "tasks/20-advanced/T20-015.md",
+    "objective": "Evaluate local AI and Apple Intelligence availability",
+    "priority": "P3",
+    "after": [
+      "T20-014"
+    ]
+  },
+  {
+    "id": "T20-016",
+    "path": "tasks/20-advanced/T20-016.md",
+    "objective": "Keep AI optional and protect user data",
+    "priority": "P3",
+    "after": [
+      "T20-015"
+    ]
+  },
+  {
+    "id": "T20-017",
+    "path": "tasks/20-advanced/T20-017.md",
+    "objective": "Prepare reusable Swift package and future macOS compatibility",
+    "priority": "P3",
+    "after": [
+      "T20-016"
+    ]
+  },
+  {
+    "id": "T21-001",
+    "path": "tasks/21-performance/T21-001.md",
+    "objective": "Measure throughput at 1 2 4 8 16 and 32 requests",
+    "priority": "P0",
+    "after": [
+      "T20-017"
+    ]
+  },
+  {
+    "id": "T21-002",
+    "path": "tasks/21-performance/T21-002.md",
+    "objective": "Measure fixed versus dynamic segmentation",
+    "priority": "P0",
+    "after": [
+      "T21-001"
+    ]
+  },
+  {
+    "id": "T21-003",
+    "path": "tasks/21-performance/T21-003.md",
+    "objective": "Profile memory and streaming buffer sizes",
+    "priority": "P0",
+    "after": [
+      "T21-002"
+    ]
+  },
+  {
+    "id": "T21-004",
+    "path": "tasks/21-performance/T21-004.md",
+    "objective": "Profile CPU battery and thermal behavior",
+    "priority": "P0",
+    "after": [
+      "T21-003"
+    ]
+  },
+  {
+    "id": "T21-005",
+    "path": "tasks/21-performance/T21-005.md",
+    "objective": "Optimize disk IO and database operations",
+    "priority": "P0",
+    "after": [
+      "T21-004"
+    ]
+  },
+  {
+    "id": "T21-006",
+    "path": "tasks/21-performance/T21-006.md",
+    "objective": "Throttle UI updates and profile large lists",
+    "priority": "P0",
+    "after": [
+      "T21-005"
+    ]
+  },
+  {
+    "id": "T21-007",
+    "path": "tasks/21-performance/T21-007.md",
+    "objective": "Handle memory pressure and thermal state",
+    "priority": "P0",
+    "after": [
+      "T21-006"
+    ]
+  },
+  {
+    "id": "T21-008",
+    "path": "tasks/21-performance/T21-008.md",
+    "objective": "Benchmark startup and recovery time",
+    "priority": "P0",
+    "after": [
+      "T21-007"
+    ]
+  },
+  {
+    "id": "T21-009",
+    "path": "tasks/21-performance/T21-009.md",
+    "objective": "Record reproducible performance baselines without invented results",
+    "priority": "P0",
+    "after": [
+      "T21-008"
+    ]
+  },
+  {
+    "id": "T22-001",
+    "path": "tasks/22-testing/T22-001.md",
+    "objective": "Build deterministic local HTTP range test server",
+    "priority": "P0",
+    "after": [
+      "T21-009"
+    ]
+  },
+  {
+    "id": "T22-002",
+    "path": "tasks/22-testing/T22-002.md",
+    "objective": "Simulate malformed ranges redirects and changing validators",
+    "priority": "P0",
+    "after": [
+      "T22-001"
+    ]
+  },
+  {
+    "id": "T22-003",
+    "path": "tasks/22-testing/T22-003.md",
+    "objective": "Simulate network failures timeouts and slow workers",
+    "priority": "P0",
+    "after": [
+      "T22-002"
+    ]
+  },
+  {
+    "id": "T22-004",
+    "path": "tasks/22-testing/T22-004.md",
+    "objective": "Test concurrency cancellation and interval invariants",
+    "priority": "P0",
+    "after": [
+      "T22-003"
+    ]
+  },
+  {
+    "id": "T22-005",
+    "path": "tasks/22-testing/T22-005.md",
+    "objective": "Test large files unknown lengths and disk exhaustion",
+    "priority": "P0",
+    "after": [
+      "T22-004"
+    ]
+  },
+  {
+    "id": "T22-006",
+    "path": "tasks/22-testing/T22-006.md",
+    "objective": "Test crash recovery and database corruption handling",
+    "priority": "P0",
+    "after": [
+      "T22-005"
+    ]
+  },
+  {
+    "id": "T22-007",
+    "path": "tasks/22-testing/T22-007.md",
+    "objective": "Test authentication and credential redaction",
+    "priority": "P0",
+    "after": [
+      "T22-006"
+    ]
+  },
+  {
+    "id": "T22-008",
+    "path": "tasks/22-testing/T22-008.md",
+    "objective": "Test background lock suspension termination and restart on devices",
+    "priority": "P0",
+    "after": [
+      "T22-007"
+    ]
+  },
+  {
+    "id": "T22-009",
+    "path": "tasks/22-testing/T22-009.md",
+    "objective": "Test media manifests and merged output",
+    "priority": "P0",
+    "after": [
+      "T22-008"
+    ]
+  },
+  {
+    "id": "T22-010",
+    "path": "tasks/22-testing/T22-010.md",
+    "objective": "Test queues scheduler batch and crawler integration",
+    "priority": "P0",
+    "after": [
+      "T22-009"
+    ]
+  },
+  {
+    "id": "T22-011",
+    "path": "tasks/22-testing/T22-011.md",
+    "objective": "Test supported protocols and generic sources",
+    "priority": "P0",
+    "after": [
+      "T22-010"
+    ]
+  },
+  {
+    "id": "T22-012",
+    "path": "tasks/22-testing/T22-012.md",
+    "objective": "Test Arabic RTL accessibility and adaptive UI",
+    "priority": "P0",
+    "after": [
+      "T22-011"
+    ]
+  },
+  {
+    "id": "T22-013",
+    "path": "tasks/22-testing/T22-013.md",
+    "objective": "Test remote API security and archive safety",
+    "priority": "P0",
+    "after": [
+      "T22-012"
+    ]
+  },
+  {
+    "id": "T22-014",
+    "path": "tasks/22-testing/T22-014.md",
+    "objective": "Run regression stress performance and end-to-end suites",
+    "priority": "P0",
+    "after": [
+      "T22-013"
+    ]
+  },
+  {
+    "id": "T23-001",
+    "path": "tasks/23-build-distribution/T23-001.md",
+    "objective": "Configure Xcode targets schemes and deployment versions",
+    "priority": "P1",
+    "after": [
+      "T22-014"
+    ]
+  },
+  {
+    "id": "T23-002",
+    "path": "tasks/23-build-distribution/T23-002.md",
+    "objective": "Configure Info.plist entitlements and background capabilities",
+    "priority": "P1",
+    "after": [
+      "T23-001"
+    ]
+  },
+  {
+    "id": "T23-003",
+    "path": "tasks/23-build-distribution/T23-003.md",
+    "objective": "Configure extension targets and app groups",
+    "priority": "P1",
+    "after": [
+      "T23-002"
+    ]
+  },
+  {
+    "id": "T23-004",
+    "path": "tasks/23-build-distribution/T23-004.md",
+    "objective": "Configure Debug Release and signing without secrets",
+    "priority": "P1",
+    "after": [
+      "T23-003"
+    ]
+  },
+  {
+    "id": "T23-005",
+    "path": "tasks/23-build-distribution/T23-005.md",
+    "objective": "Set up CI build and test workflows on suitable runners",
+    "priority": "P1",
+    "after": [
+      "T23-004"
+    ]
+  },
+  {
+    "id": "T23-006",
+    "path": "tasks/23-build-distribution/T23-006.md",
+    "objective": "Document Xcode build archive and IPA export",
+    "priority": "P1",
+    "after": [
+      "T23-005"
+    ]
+  },
+  {
+    "id": "T23-007",
+    "path": "tasks/23-build-distribution/T23-007.md",
+    "objective": "Review privacy manifests licenses and distribution requirements",
+    "priority": "P1",
+    "after": [
+      "T23-006"
+    ]
+  },
+  {
+    "id": "T23-008",
+    "path": "tasks/23-build-distribution/T23-008.md",
+    "objective": "Verify actual build and record unavailable signing or device tests",
+    "priority": "P1",
+    "after": [
+      "T23-007"
+    ]
+  },
+  {
+    "id": "T24-001",
+    "path": "tasks/24-final-audit/T24-001.md",
+    "objective": "Audit every requirement against code and test evidence",
+    "priority": "P3",
+    "after": [
+      "T23-008"
+    ]
+  },
+  {
+    "id": "T24-002",
+    "path": "tasks/24-final-audit/T24-002.md",
+    "objective": "Review architecture security and unresolved defects",
+    "priority": "P3",
+    "after": [
+      "T24-001"
+    ]
+  },
+  {
+    "id": "T24-003",
+    "path": "tasks/24-final-audit/T24-003.md",
+    "objective": "Verify background limitations on supported devices",
+    "priority": "P3",
+    "after": [
+      "T24-002"
+    ]
+  },
+  {
+    "id": "T24-004",
+    "path": "tasks/24-final-audit/T24-004.md",
+    "objective": "Review all blocked and platform-limited requirements",
+    "priority": "P3",
+    "after": [
+      "T24-003"
+    ]
+  },
+  {
+    "id": "T24-005",
+    "path": "tasks/24-final-audit/T24-005.md",
+    "objective": "Finalize README architecture decisions and limitations",
+    "priority": "P3",
+    "after": [
+      "T24-004"
+    ]
+  },
+  {
+    "id": "T24-006",
+    "path": "tasks/24-final-audit/T24-006.md",
+    "objective": "Produce release readiness report and stable Git checkpoint",
+    "priority": "P3",
+    "after": [
+      "T24-005"
+    ]
+  }
+]

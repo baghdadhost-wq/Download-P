@@ -48,3 +48,9 @@
 أضف رابط هذا المستودع كحزمة Swift Package Manager واختر DownloadPClient. لإنشاء رابط تسليم محلي استخدم DownloadPClient.launchURL(for:) وافتحه من تطبيقك. يدعم العميل أيضا jobs وenqueue وpause وresume عبر خادم Download P الموثّق.
 
 يعمل Tools/downloadp.py مع Python 3 على Mac وWindows وLinux. ضع رمز الجهاز في متغير البيئة DOWNLOADP_TOKEN، ثم استخدم python3 Tools/downloadp.py --origin https://HOST:17851 list أو add URL. لتوزيع قائمة ملفات على أجهزة متعددة، استخدم distribute peers.json links.txt؛ يحتوي ملف peers.json على مصفوفة مثل [{"origin":"https://phone.example:17851","token_env":"PHONE_TOKEN"}]. يحصل كل جهاز على ملفات مستقلة وتحفظ نتائجه محليا.
+
+
+# Download-P task system
+
+See START_HERE_AR.md for setup. Merge into existing repository carefully. This package is a development specification, not application source code. Task status is initially unaudited.
+
