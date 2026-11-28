@@ -201,3 +201,5 @@ T00-003 advanced to TESTED after the 3/3 Swift package tests passed on Linux.
 Checkpoint 6: T22-001 VERIFIED using actual loopback HTTP responses. Native simulator delivery remains open; the fixture alone cannot establish background transfer behavior.
 
 T22-002 VERIFIED: the shared fixture now serves deterministic redirect, malformed range and validator-change paths. Four fixture tests passed. Transfer-engine rejection handling remains a separate app test.
+
+T22-003 VERIFIED. Eleven Python tests passed. The network fixture distinguishes connection truncation, stalled responses and slow peers.

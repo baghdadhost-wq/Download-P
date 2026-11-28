@@ -1036,8 +1036,8 @@
     "evidence": "Tests/test_range_fixture.py: real local requests verify redirect to a ranged response, invalid Content-Range, changed ETag with different representation and stale If-Range returning full HTTP 200."
   },
   "T22-003": {
-    "status": "IN_PROGRESS",
-    "evidence": "Partial coverage; full objective and boundary cases unverified. Tests/background.py; .github/workflows/ios.yml"
+    "status": "VERIFIED",
+    "evidence": "Real loopback clients observed IncompleteRead with exact partial bytes, a bounded socket timeout, and an independently completing fast request while a slow response remained open. Tests/test_range_fixture.py."
   },
   "T22-004": {
     "status": "IN_PROGRESS",

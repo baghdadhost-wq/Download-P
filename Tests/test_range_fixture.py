@@ -48,3 +48,26 @@ class FixtureTests(unittest.TestCase):
                 self.assertEqual(r.status,200)
                 self.assertNotEqual(r.headers["ETag"],old)
                 self.assertEqual(r.read(),bytes(x^255 for x in b"abcd"))
+
+    def test_connection_loss_timeout_and_slow_peer(self):
+        from http.client import IncompleteRead
+        from threading import Event
+        release=Event()
+        with origin(b"abcdefgh",fault_gate=release) as s:
+            base=f"http://127.0.0.1:{s.server_port}"
+            with urlopen(base+"/truncated.bin",timeout=2) as r:
+                with self.assertRaises(IncompleteRead) as caught:
+                    r.read()
+                self.assertEqual(caught.exception.partial,b"abcd")
+            try:
+                with urlopen(base+"/timeout.bin",timeout=.15) as r:
+                    with self.assertRaises(TimeoutError):
+                        r.read()
+                with urlopen(base+"/slow.bin",timeout=2) as slow:
+                    self.assertEqual(slow.read(1),b"a")
+                    with urlopen(base+"/parallel.bin",timeout=2) as fast:
+                        self.assertEqual(fast.read(),b"abcdefgh")
+                    release.set()
+                    self.assertEqual(slow.read(),b"bcdefgh")
+            finally:
+                release.set()

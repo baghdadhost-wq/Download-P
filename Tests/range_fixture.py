@@ -23,7 +23,7 @@ def bounds(value, length):
     return start, end
 
 @contextmanager
-def origin(payload, *, on_span=None, before_body=None, delay=0):
+def origin(payload, *, on_span=None, before_body=None, delay=0, fault_gate=None):
     revisions = 0
     revision_lock = Lock()
     class Handler(BaseHTTPRequestHandler):
@@ -39,7 +39,7 @@ def origin(payload, *, on_span=None, before_body=None, delay=0):
                 self.send_header("Content-Length","0")
                 self.end_headers()
                 return
-            if self.path not in ("/single.bin","/parallel.bin","/malformed.bin","/changing.bin"):
+            if self.path not in ("/single.bin","/parallel.bin","/malformed.bin","/changing.bin","/truncated.bin","/timeout.bin","/slow.bin"):
                 self.send_error(404); return
             tag = ETAG
             content = payload
@@ -75,8 +75,22 @@ def origin(payload, *, on_span=None, before_body=None, delay=0):
                 return
             if before_body and (not partial or (start,end)!=(0,0)) and not before_body():
                 return
+            if self.path == "/truncated.bin":
+                self.wfile.write(content[start:start+(end-start+1)//2])
+                self.close_connection = True
+                return
+            if self.path in ("/timeout.bin","/slow.bin") and fault_gate is not None:
+                if self.path == "/slow.bin" and end >= start:
+                    self.wfile.write(content[start:start+1])
+                    self.wfile.flush()
+                    start += 1
+                if not fault_gate.wait(10):
+                    return
             for pos in range(start,end+1,65536):
-                self.wfile.write(content[pos:min(end+1,pos+65536)])
+                try:
+                    self.wfile.write(content[pos:min(end+1,pos+65536)])
+                except (BrokenPipeError,ConnectionResetError):
+                    return
                 if delay:
                     time.sleep(delay)
     server = ThreadingHTTPServer(("127.0.0.1",0),Handler)

@@ -19,3 +19,5 @@ Traceability checkpoint: REQUIREMENTS.md now retains all 18 original sections an
 Checkpoint 6: extracted Tests/range_fixture.py and connected Tests/background.py to it. Added network error domain/code diagnostics in App/Transfers.swift for the failed probe seen in run 46110176357. Nine Python tests passed. Next inspect the matching simulator run, especially whether the first request reaches the fixture and the persisted NSError domain/code if it fails.
 
 Checkpoint 7: changed Tests/range_fixture.py and Tests/test_range_fixture.py. Four fixture tests passed; T22-002 verified. Next eligible fixture task T22-003: deterministic mid-body connection loss, timeouts, slow workers. Native linking for T00-003 still pending.
+
+Checkpoint 8: Tests/range_fixture.py and test_range_fixture.py implement controlled truncation and gated slow responses. Full Python suite passed 11 cases. T22-004 now eligible: test cancellation and nonoverlapping range ownership in the actual transfer planner. Check GitHub run 46198673734 for the native Core package link before promoting T00-003.
