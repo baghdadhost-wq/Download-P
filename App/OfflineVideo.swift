@@ -66,6 +66,7 @@ struct MediaScreen: View {
     var body: some View {
         NavigationStack {
             Form {
+                NavigationLink("DASH · MP4") { DashScreen() }
                 Section("تنزيل HLS") {
                     TextField("https://…/playlist.m3u8",text:$raw).textInputAutocapitalization(.never).keyboardType(.URL)
                     Picker("معدل البت المطلوب",selection:$bitrate) {

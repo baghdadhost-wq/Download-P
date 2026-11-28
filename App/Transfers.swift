@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 import CryptoKit
+import UserNotifications
 
 struct Piece: Codable, Identifiable {
     var id = UUID()
@@ -64,6 +65,11 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     private lazy var session: URLSession = {
         let c = URLSessionConfiguration.background(withIdentifier: Self.identifier)
         c.httpMaximumConnectionsPerHost = 32
+        let prefs = UserDefaults.standard
+        let mode = prefs.integer(forKey:"proxyMode"), port = prefs.integer(forKey:"proxyPort")
+        if mode != 0, let host = prefs.string(forKey:"proxyHost"), !host.isEmpty, (1...65535).contains(port) {
+            c.connectionProxyDictionary = mode == 2 ? ["SOCKSEnable":1,"SOCKSProxy":host,"SOCKSPort":port] : ["HTTPEnable":1,"HTTPProxy":host,"HTTPPort":port,"HTTPSEnable":1,"HTTPSProxy":host,"HTTPSPort":port]
+        }
         c.sessionSendsLaunchEvents = true
         c.isDiscretionary = false
         return URLSession(configuration: c, delegate: self, delegateQueue: .main)
@@ -103,7 +109,8 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             return true
         } catch { notice = error.localizedDescription; return false }
     }
-    func add(_ urls: [URL], queue: String, lanes: Int, date: Date, cellular: Bool, hash: String? = nil) {
+    @discardableResult func add(_ urls: [URL], queue: String, lanes: Int, date: Date, cellular: Bool, hash: String? = nil) -> [UUID] {
+        var added = [UUID]()
         for url in urls where ["https","http"].contains(url.scheme?.lowercased() ?? "") && url.host != nil {
             let leaf = url.lastPathComponent
             let name = ["",".","..","/"].contains(leaf) || leaf.contains("/") ? "download" : leaf
@@ -117,9 +124,9 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             j.earliest = date
             j.cellular = cellular
             j.expectedHash = hash
-            jobs.append(j)
+            jobs.append(j); added.append(j.id)
         }
-        if save() { pump() }
+        if save() { pump() }; return added
     }
     private func owner(_ p: UUID) -> Int? { jobs.firstIndex { j in j.pieces.contains { $0.id == p && !$0.complete } } }
     func received(_ j: Transfer) -> Int64 {
@@ -239,7 +246,8 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                 task.taskDescription = piece.id.uuidString
                 let earliest = max(jobs[i].earliest,Date().addingTimeInterval(piece.failures == 0 ? 0 : pow(2,Double(piece.failures))))
                 let slot = piece.end >= 0 ? book(piece.end-piece.start+1,after:earliest) : earliest
-                task.earliestBeginDate = Rules.nextOpening(jobs[i].queue,after:slot)
+                let scheduled = Rules.nextOpening(jobs[i].queue,after:slot)
+                if scheduled.timeIntervalSinceNow > 0.1 { task.earliestBeginDate = scheduled }
                 active[piece.id] = task
                 task.resume()
             }
@@ -350,6 +358,12 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                     self.jobs[index].digest = digest
                     self.merging.remove(j.id)
                     if self.save() { for url in files { try? self.fm.removeItem(at:url) } }
+                    if UserDefaults.standard.bool(forKey:"notify") {
+                        let content = UNMutableNotificationContent()
+                        content.title = "اكتمل التنزيل"; content.body = j.name
+                        if UserDefaults.standard.object(forKey:"notificationSound") as? Bool ?? true { content.sound = .default }
+                        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier:j.id.uuidString,content:content,trigger:nil))
+                    }
                     self.pump(); self.finishEvents()
                 }
             } catch {

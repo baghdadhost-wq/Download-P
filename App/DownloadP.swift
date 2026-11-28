@@ -30,6 +30,7 @@ struct Home: View {
     @EnvironmentObject var store: Transfers
     @State private var search = ""
     @State private var adding = false
+    @AppStorage("fileOrder") var order = 0
     @AppStorage("theme") var theme = 0
     var body: some View {
         TabView {
@@ -37,9 +38,10 @@ struct Home: View {
                 List {
                     ForEach(Array(Set(store.jobs.map(\.queue))).sorted(), id:\.self) { queue in
                         let group = store.jobs.filter { $0.queue == queue && (search.isEmpty || $0.name.localizedCaseInsensitiveContains(search)) }
+                        let sorted = order == 1 ? group.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending } : order == 2 ? group.sorted { $0.total > $1.total } : group
                         if !group.isEmpty {
                             Section {
-                                ForEach(group) { job in
+                                ForEach(sorted) { job in
                                     NavigationLink { Details(id:job.id) } label: { Row(job:job) }
                                 }
                             } header: {
@@ -58,7 +60,8 @@ struct Home: View {
                 }
                 .overlay { if store.jobs.isEmpty { ContentUnavailableView("التنزيلات",systemImage:"arrow.down.circle",description:Text("أضف رابطا لبدء التنزيل")) } }
                 .navigationTitle("التنزيلات").searchable(text:$search)
-                .toolbar { Button { adding = true } label: { Label("إضافة",systemImage:"plus") }.keyboardShortcut("n") }
+                .dropDestination(for:URL.self) { urls,_ in store.add(urls,queue:"Main",lanes:4,date:.now,cellular:true); return !urls.isEmpty }
+                .toolbar { Menu { Picker("الترتيب",selection:$order) { Text("الأولوية").tag(0);Text("الاسم").tag(1);Text("الحجم").tag(2) } } label: { Image(systemName:"arrow.up.arrow.down") }; Button { adding = true } label: { Label("إضافة",systemImage:"plus") }.keyboardShortcut("n") }
             }.tabItem { Label("التنزيلات",systemImage:"arrow.down.circle") }
             MediaScreen().tabItem { Label("الوسائط",systemImage:"play.rectangle") }
             BrowserScreen().tabItem { Label("المتصفح",systemImage:"globe") }
@@ -66,6 +69,7 @@ struct Home: View {
                 Form {
                     Picker("المظهر",selection:$theme) { Text("النظام").tag(0); Text("فاتح").tag(1); Text("داكن").tag(2) }
                     AgentField()
+                    NavigationLink("الشبكة والإشعارات والموارد") { NetworkSettings() }
                     NavigationLink("الجداول وحدود البيانات") { PolicyScreen() }
                     NavigationLink("بيانات الدخول") { LoginScreen() }
                     NavigationLink("خوادم WebDAV و SFTP") { RemoteFiles() }
@@ -95,7 +99,7 @@ struct Row: View {
             Text(job.name).lineLimit(2)
             if total > 0 { ProgressView(value:min(1,Double(got)/Double(total))) }
             HStack {
-                Text(["queued":"بالانتظار","running":"جار التنزيل","paused":"متوقف مؤقتا","failed":"تعذر التنزيل","done":"مكتمل"][job.state.rawValue] ?? "")
+                Text(LocalizedStringKey(["queued":"بالانتظار","running":"جار التنزيل","paused":"متوقف مؤقتا","failed":"تعذر التنزيل","done":"مكتمل"][job.state.rawValue] ?? ""))
                 Spacer(); Text(sizeString(got) + (total >= 0 ? " / "+sizeString(total) : ""))
             }.font(.caption)
             if job.state == .running && speed > 0 {
@@ -115,6 +119,7 @@ struct Details: View {
         Form {
             if let j = store.jobs.first(where:{$0.id == id}) {
                 Row(job:j)
+                if j.url.pathExtension.lowercased() == "zip" { NavigationLink("معاينة محتويات ZIP") { ZipPreview(url:j.url) } }
                 if let e = j.error { Text(e).foregroundStyle(.red) }
                 if [.queued,.running].contains(j.state) { Button("إيقاف مؤقت") { store.pause(id) } }
                 if [.paused,.failed].contains(j.state) {
