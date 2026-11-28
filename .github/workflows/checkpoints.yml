@@ -1,0 +1,28 @@
+name: Validate persistent checkpoints
+on:
+  push:
+    paths:
+      - '*.md'
+      - 'tasks/**'
+      - 'TASK_INDEX.json'
+      - 'task-state.json'
+      - 'scripts/**'
+      - 'Tests/test_*.py'
+      - 'Tests/range_fixture.py'
+      - '.github/workflows/checkpoints.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/taskctl.py audit
+      - run: python3 scripts/check_inventory.py
+      - run: python3 -m unittest discover -s Tests -p 'test_*.py'
+      - run: python3 scripts/taskctl.py progress
+      - run: python3 scripts/taskctl.py next

@@ -1100,8 +1100,8 @@
     "evidence": "Implementation located; functional acceptance unverified. project.yml; App/Info.plist; Shared/Groups.entitlements; .github/workflows/ios.yml; README.md"
   },
   "T23-005": {
-    "status": "IMPLEMENTED",
-    "evidence": "Implementation located; functional acceptance unverified. project.yml; App/Info.plist; Shared/Groups.entitlements; .github/workflows/ios.yml; README.md"
+    "status": "IN_PROGRESS",
+    "evidence": "Separate Linux checkpoint validation and macOS application/simulator pipeline in .github/workflows. Source inventory and structural audit pass locally; inspect remote jobs for acceptance."
   },
   "T23-006": {
     "status": "IN_PROGRESS",

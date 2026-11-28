@@ -207,3 +207,5 @@ T22-003 VERIFIED. Eleven Python tests passed. The network fixture distinguishes 
 T22-004 TESTED at planner level. The shipping merge path now checks exact interval coverage before publishing, even when no reference digest is supplied. Six Swift tests passed; live delegate cancellation is outstanding.
 
 T16-005 remains IN_PROGRESS pending native FTP verification. Local fixture transfer/failure checks and six portable Swift cases passed.
+
+T23-005 IN_PROGRESS: added continuous validation of the 285-card graph, baseline inventory and Python regression suite. iOS build and simulator remain independently tracked.

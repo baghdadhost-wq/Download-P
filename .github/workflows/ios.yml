@@ -5,7 +5,13 @@ on:
       - '**/*.md'
       - 'task-state.json'
       - 'TASK_INDEX.json'
+      - 'scripts/**'
+      - '.github/workflows/checkpoints.yml'
+      - 'Tests/test_*.py'
   workflow_dispatch:
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -23,6 +29,11 @@ jobs:
         run: |
           swift test
           python3 Tools/downloadp.py --help
+      - name: Cache pinned package checkouts
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/SourcePackages
+          key: swiftpm-src-${{ runner.os }}-${{ hashFiles('project.yml', 'Package.swift') }}
       - name: Generate Xcode project
         run: |
           command -v xcodegen || brew install xcodegen
