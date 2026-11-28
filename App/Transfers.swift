@@ -60,6 +60,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     private var timer: Timer?
     private var rateSlot = Date.distantPast
     private var active = [UUID:URLSessionDownloadTask]()
+    private var awaitingResume = Set<UUID>()
     private var samples = [UUID:(Date,Int64)]()
     private let assembly = DispatchQueue(label: "DownloadP.merge", qos: .utility)
     private var merging = Set<UUID>()
@@ -146,14 +147,26 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     func pause(_ id: UUID) {
         guard let i = jobs.firstIndex(where: { $0.id == id }), [.queued,.running].contains(jobs[i].state), !merging.contains(id) else { return }
         jobs[i].state = .paused
-        cancelPending(i)
+        cancelPending(i,keepResume:true)
         save(); pump()
     }
-    private func cancelPending(_ i: Int) {
+    private func resumeFile(_ id:UUID)->URL { root.appendingPathComponent(id.uuidString+".resume") }
+    private func cancelPending(_ i: Int, keepResume:Bool = false) {
         for k in jobs[i].pieces.indices where !jobs[i].pieces[k].complete {
             let old = jobs[i].pieces[k].id
-            jobs[i].pieces[k].id = UUID()
-            active.removeValue(forKey: old)?.cancel()
+            let newKey = UUID()
+            jobs[i].pieces[k].id = newKey
+            let running = active.removeValue(forKey:old)
+            if keepResume, jobs[i].pieces[k].end < 0, let running {
+                awaitingResume.insert(newKey)
+                running.cancel(byProducingResumeData:{ data in
+                    DispatchQueue.main.async {
+                        if let data, self.owner(newKey) != nil { try? data.write(to:self.resumeFile(newKey),options:.atomic) }
+                        self.awaitingResume.remove(newKey); self.pump()
+                    }
+                })
+            } else { running?.cancel() }
+            try? fm.removeItem(at:resumeFile(old))
             bytes.removeValue(forKey: old)
             rates.removeValue(forKey: old)
             samples.removeValue(forKey: old)
@@ -161,7 +174,14 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     }
     func resume(_ id: UUID, replacement: URL? = nil) {
         guard let i = jobs.firstIndex(where: { $0.id == id }), [.paused,.failed].contains(jobs[i].state) else { return }
-        if let replacement { jobs[i].url = replacement }
+        if let replacement, replacement != jobs[i].url {
+            cancelPending(i)
+            jobs[i].url = replacement
+        }
+        if jobs[i].error == "File size or SHA-256 mismatch" {
+            for old in jobs[i].pieces { try? fm.removeItem(at:part(old.id)) }
+            jobs[i].pieces = []; jobs[i].parallel = false; jobs[i].cursor = 0; jobs[i].total = -1
+        }
         jobs[i].state = .queued
         jobs[i].error = nil
         for k in jobs[i].pieces.indices { jobs[i].pieces[k].failures = 0 }
@@ -242,7 +262,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             let pending = jobs[i].pieces.filter { !$0.complete }
             guard save() else { return }
             if pending.isEmpty { merge(i); continue }
-            for piece in pending where active[piece.id] == nil {
+            for piece in pending where active[piece.id] == nil && !awaitingResume.contains(piece.id) {
                 var req = URLRequest(url:jobs[i].url)
                 req.allowsCellularAccess = jobs[i].cellular
                 req.setValue("identity", forHTTPHeaderField:"Accept-Encoding")
@@ -252,7 +272,11 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                     req.setValue("bytes=\(piece.start)-\(piece.end)", forHTTPHeaderField:"Range")
                     req.setValue(jobs[i].validator, forHTTPHeaderField:"If-Range")
                 }
-                let task = session.downloadTask(with:req)
+                let task:URLSessionDownloadTask
+                if piece.end < 0,let resumeData = try? Data(contentsOf:resumeFile(piece.id)) {
+                    task = session.downloadTask(withResumeData:resumeData)
+                    try? fm.removeItem(at:resumeFile(piece.id))
+                } else { task = session.downloadTask(with:req) }
                 task.taskDescription = piece.id.uuidString
                 let earliest = max(jobs[i].earliest,Date().addingTimeInterval(piece.failures == 0 ? 0 : pow(2,Double(piece.failures))))
                 let slot = piece.end >= 0 ? book(piece.end-piece.start+1,after:earliest) : earliest
@@ -269,7 +293,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
         if let (when,old) = samples[key] {
             let elapsed = now.timeIntervalSince(when)
             guard elapsed >= 0.4 else { return }
-            rates[key] = Double(written-old)/elapsed
+            rates[key] = Double(max(0,written-old))/elapsed
         }
         samples[key] = (now,written)
         bytes[key] = written
@@ -331,6 +355,9 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
         guard let error, let key = task.taskDescription.flatMap(UUID.init(uuidString:)), let i = owner(key),
               let k = jobs[i].pieces.firstIndex(where: { $0.id == key }) else { return }
         clear(key)
+        if jobs[i].pieces[k].end < 0,let data = (error as NSError).userInfo[NSURLSessionDownloadTaskResumeData] as? Data {
+            try? data.write(to:resumeFile(key),options:.atomic)
+        }
         jobs[i].pieces[k].failures += 1
         if jobs[i].pieces[k].failures > 4 { fail(i,error) }
         save(); pump()

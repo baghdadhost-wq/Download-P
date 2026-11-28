@@ -20,7 +20,7 @@ private final class DAVList:NSObject,XMLParserDelegate {
         if name.lowercased() == "response" { entries.append((href.trimmingCharacters(in:.whitespacesAndNewlines),folder)) }
     }
 }
-private final class DAVLogin:NSObject,URLSessionTaskDelegate {
+final class DAVLogin:NSObject,URLSessionTaskDelegate {
     let origin:URL
     let user:String
     let password:String

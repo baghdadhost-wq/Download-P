@@ -2,6 +2,7 @@ import AppIntents
 import Network
 import SwiftUI
 import Security
+import UniformTypeIdentifiers
 
 struct AddDownload: AppIntent {
     static var title: LocalizedStringResource = "إضافة تنزيل"
@@ -64,16 +65,34 @@ final class ControlServer:ObservableObject {
     @Published var token = ""
     private var listener:NWListener?
     private var clients = [UUID:NWConnection]()
+    @Published var lan = false
     private let port:UInt16 = 17851
-    var address:String { "http://127.0.0.1:\(port)" }
+    static func identity(_ data:Data,_ pass:String)throws ->SecIdentity {
+        var items:CFArray?
+        let result = SecPKCS12Import(data as CFData,[kSecImportExportPassphrase as String:pass] as CFDictionary,&items)
+        guard result == errSecSuccess,let value = (items as? [[String:Any]])?.first?[kSecImportItemIdentity as String] else { throw Failure("تعذر قراءة هوية TLS ومفتاحها الخاص") }
+        return value as! SecIdentity
+    }
+    var address:String { lan ? "https://"+(UserDefaults.standard.string(forKey:"controlHost") ?? "localhost")+":\(port)" : "http://127.0.0.1:\(port)" }
     func start() {
         guard listener == nil else { return }
         do {
             if let data = Vault.data("control"),let secret = String(data:data,encoding:.utf8) { token = secret }
             else { token = UUID().uuidString+UUID().uuidString; try Vault.put(Data(token.utf8),key:"control") }
-            let p = NWParameters.tcp
-            p.requiredLocalEndpoint = .hostPort(host:"127.0.0.1",port:NWEndpoint.Port(rawValue:port)!)
-            let l = try NWListener(using:p)
+            let l:NWListener
+            if lan {
+                guard let host = UserDefaults.standard.string(forKey:"controlHost"),!host.isEmpty,URL(string:address)?.host == host else { throw Failure("تحقق من اسم المضيف") }
+                guard let data = Vault.data("controlIdentity"),let password = Vault.data("controlPass"),
+                      let identity = sec_identity_create(try Self.identity(data,String(decoding:password,as:UTF8.self))) else { throw Failure("استورد شهادة الخادم أولا") }
+                let tls = NWProtocolTLS.Options()
+                sec_protocol_options_set_local_identity(tls.securityProtocolOptions,identity)
+                sec_protocol_options_set_min_tls_protocol_version(tls.securityProtocolOptions,.TLSv12)
+                l = try NWListener(using:NWParameters(tls:tls,tcp:NWProtocolTCP.Options()),on:NWEndpoint.Port(rawValue:port)!)
+            } else {
+                let p = NWParameters.tcp
+                p.requiredLocalEndpoint = .hostPort(host:"127.0.0.1",port:NWEndpoint.Port(rawValue:port)!)
+                l = try NWListener(using:p)
+            }
             listener = l
             l.stateUpdateHandler = { [weak self,weak l] state in
                 guard let self, self.listener === l else { return }
@@ -112,7 +131,7 @@ final class ControlServer:ObservableObject {
                 for line in lines.dropFirst() {
                     if let colon = line.firstIndex(of:":") { headers[String(line[..<colon]).lowercased()] = String(line[line.index(after:colon)...]).trimmingCharacters(in:.whitespaces) }
                 }
-                guard request.count == 3,headers["host"] == "127.0.0.1:\(port)",headers["transfer-encoding"] == nil,
+                guard request.count == 3,headers["host"]?.lowercased() == (URL(string:address)?.host ?? "").lowercased()+":\(port)",headers["transfer-encoding"] == nil,
                       let length = Int(headers["content-length"] ?? "0"), (0...49152).contains(length) else { respond(id,c,400,"{}"); return }
                 if data.count-split.upperBound >= length {
                     let method = String(request[0]), path = String(request[1])
@@ -164,8 +183,18 @@ final class ControlServer:ObservableObject {
 }
 struct ControlPanel:View {
     @ObservedObject var server = ControlServer.shared
+    @State private var identityPicker = false
+    @State private var identityPassword = ""
+    @AppStorage("controlHost") private var hostname = ""
     var body:some View {
         Form {
+            Toggle("إتاحة التحكم عبر الشبكة المحلية باستخدام TLS",isOn:$server.lan).disabled(server.running)
+            if server.lan {
+                TextField("عنوان IP أو اسم المضيف في الشهادة",text:$hostname).textInputAutocapitalization(.never).disabled(server.running)
+                SecureField("كلمة مرور PKCS#12",text:$identityPassword)
+                Button("استيراد شهادة الخادم (.p12)") { identityPicker = true }.disabled(server.running)
+                Text("يجب أن يثق جهاز التحكم بشهادة الخادم وأن يطابق اسمه عنوان الاتصال.")
+            }
             Toggle("تشغيل واجهة التحكم على هذا الجهاز",isOn:Binding(get:{server.running},set:{if $0 {server.start()} else {server.stop()}}))
             if server.running {
                 Link("فتح لوحة التحكم",destination:URL(string:server.address)!)
@@ -174,6 +203,14 @@ struct ControlPanel:View {
                 Text("يتطلب الخادم بقاء التطبيق نشطا. يمكن استخدام اللوحة بجانب التطبيق في تعدد النوافذ على الآيباد.")
             }
             if !server.message.isEmpty { Text(server.message) }
-        }.navigationTitle("REST API")
+        }.navigationTitle("REST API").fileImporter(isPresented:$identityPicker,allowedContentTypes:[.data]) { result in
+            do {
+                let url = try result.get()
+                let scope = url.startAccessingSecurityScopedResource(); defer {if scope { url.stopAccessingSecurityScopedResource() }}
+                let data = try Data(contentsOf:url); _ = try ControlServer.identity(data,identityPassword)
+                try Vault.put(data,key:"controlIdentity");try Vault.put(Data(identityPassword.utf8),key:"controlPass")
+                identityPassword = "";server.message = "تم حفظ الشهادة"
+            } catch { server.message = error.localizedDescription }
+        }
     }
 }

@@ -82,6 +82,8 @@ struct Home: View {
                     NavigationLink("الجداول وحدود البيانات") { PolicyScreen() }
                     NavigationLink("بيانات الدخول") { LoginScreen() }
                     NavigationLink("خوادم WebDAV و SFTP") { RemoteFiles() }
+                    NavigationLink("FTP") { FTPForm() }
+                    NavigationLink("BitTorrent و Magnet") { TorrentRemote() }
                     NavigationLink("لوحة التحكم و REST API") { ControlPanel() }
                     NavigationLink("تنزيل المواقع وتصفحها دون إنترنت") { SitesScreen() }
                     ShareLink(item:store.jobs.map { $0.url.absoluteString }.joined(separator:"\n")) { Label("تصدير الروابط",systemImage:"square.and.arrow.up") }
@@ -94,7 +96,15 @@ struct Home: View {
 }
 struct AgentField: View {
     @AppStorage("agent") var agent = ""
-    var body: some View { TextField("User-Agent",text:$agent).textInputAutocapitalization(.never) }
+    @AppStorage("captureTypes") var extensions = "zip,pdf,gguf,safetensors,mp4,m4a,mp3"
+    @AppStorage("excludeLinks") var excludes = ""
+    var body: some View {
+        Section("إعدادات المتصفح") {
+            TextField("User-Agent",text:$agent).textInputAutocapitalization(.never)
+            TextField("امتدادات الالتقاط",text:$extensions).textInputAutocapitalization(.never)
+            TextField("مواقع أو مسارات مستثناة",text:$excludes).textInputAutocapitalization(.never)
+        }
+    }
 }
 func sizeString(_ bytes:Int64) -> String { ByteCountFormatter.string(fromByteCount:bytes,countStyle:.file) }
 struct Row: View {

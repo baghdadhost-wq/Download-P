@@ -1,14 +1,50 @@
 import SwiftUI
 import WebKit
 
+private final class MediaLinkHandler:NSObject,WKScriptMessageHandler {
+    weak var owner:BrowserModel?
+    func userContentController(_ userContentController:WKUserContentController,didReceive message:WKScriptMessage) {
+        guard let raw = message.body as? String,let url = URL(string:raw),owner?.valid(url) == true else { return }
+        owner?.suggested = url
+    }
+}
 final class BrowserModel: NSObject, ObservableObject, WKNavigationDelegate {
     let web = WKWebView()
+    @Published var suggested:URL?
     @Published var links = [URL]()
     @Published var address = ""
     @Published var message = ""
     var capture: ((URL)->Void)?
     override init() {
         super.init()
+        let handler = MediaLinkHandler()
+        handler.owner = self
+        let content = web.configuration.userContentController
+        content.add(handler,name:"mediaLink")
+        content.addUserScript(WKUserScript(source:"""
+        (() => {
+          const buttons = new WeakMap();
+          function update() {
+            for (const el of document.querySelectorAll('video,audio')) {
+              const src = el.currentSrc || el.src;
+              if (!/^https?:/i.test(src)) continue;
+              let b = buttons.get(el);
+              if (!b) {
+                b = document.createElement('button'); b.textContent = '⬇ Download P';
+                Object.assign(b.style,{position:'fixed',zIndex:2147483646,border:'none',borderRadius:'7px',background:'#12577a',color:'white',padding:'6px'});
+                b.onclick = e => { if (e.isTrusted) window.webkit.messageHandlers.mediaLink.postMessage(el.currentSrc || el.src) };
+                document.body.append(b); buttons.set(el,b);
+              }
+              const rect = el.getBoundingClientRect();
+              b.style.display = rect.width > 64 && rect.height > 16 && rect.bottom > 0 && rect.top < innerHeight ? 'block':'none';
+              b.style.top = Math.max(0,rect.top+6)+'px'; b.style.left = Math.max(0,rect.left+6)+'px';
+            }
+          }
+          document.addEventListener('play',update,true);addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+          new MutationObserver(records=>{ if(records.some(r=>r.addedNodes.length||r.removedNodes.length))requestAnimationFrame(update) }).observe(document.documentElement,{childList:true,subtree:true});
+          update();
+        })();
+        """,injectionTime:.atDocumentEnd,forMainFrameOnly:true))
         web.navigationDelegate = self
         web.allowsBackForwardNavigationGestures = true
     }
@@ -26,11 +62,21 @@ final class BrowserModel: NSObject, ObservableObject, WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         if (error as NSError).code != NSURLErrorCancelled { message = error.localizedDescription }
     }
+    func excluded(_ u:URL)->Bool {
+        let patterns = (UserDefaults.standard.string(forKey:"excludeLinks") ?? "").split(separator:",").map{$0.trimmingCharacters(in:.whitespacesAndNewlines).lowercased()}.filter{!$0.isEmpty}
+        return patterns.contains(where:{u.absoluteString.lowercased().contains($0)})
+    }
+    func webView(_ webView:WKWebView,decidePolicyFor action:WKNavigationAction,decisionHandler:@escaping (WKNavigationActionPolicy)->Void) {
+        let extensions = (UserDefaults.standard.string(forKey:"captureTypes") ?? "zip,pdf,gguf,safetensors,mp4,m4a,mp3").lowercased().split(separator:",").map{$0.trimmingCharacters(in:.whitespaces)}
+        if action.navigationType == .linkActivated,let u = action.request.url,valid(u),!excluded(u),extensions.contains(u.pathExtension.lowercased()) {
+            decisionHandler(.cancel);capture?(u)
+        } else {decisionHandler(.allow)}
+    }
     func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy)->Void) {
         let response = navigationResponse.response as? HTTPURLResponse
         let attachment = response?.value(forHTTPHeaderField:"Content-Disposition")?.lowercased().hasPrefix("attachment") == true
         if navigationResponse.isForMainFrame, (attachment || !navigationResponse.canShowMIMEType),
-           let url = response?.url, valid(url) {
+           let url = response?.url, valid(url), !excluded(url) {
             decisionHandler(.cancel); capture?(url)
         } else { decisionHandler(.allow) }
     }
@@ -79,6 +125,9 @@ struct BrowserScreen: View {
                 }.buttonStyle(.borderedProminent).padding()
             }
         }.onAppear { model.capture = { [weak model] url in model?.download(url) } }
+        .confirmationDialog("تنزيل الوسائط",isPresented:Binding(get:{model.suggested != nil},set:{if !$0 {model.suggested = nil}}),presenting:model.suggested) { u in
+            Button("تنزيل") {model.download(u)}
+        } message:{u in Text(u.lastPathComponent)}
         .sheet(isPresented:$show) {
             NavigationStack {
                 List(model.links,id:\.self) { link in
