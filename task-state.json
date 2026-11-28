@@ -1032,8 +1032,8 @@
     "evidence": "Tests/test_range_fixture.py passed three loopback HTTP integration cases covering GET, HEAD, suffix, invalid and empty ranges, validator mismatch and ignored Range. Simulator uses the same fixture."
   },
   "T22-002": {
-    "status": "NOT_STARTED",
-    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed Tests/background.py; .github/workflows/ios.yml"
+    "status": "VERIFIED",
+    "evidence": "Tests/test_range_fixture.py: real local requests verify redirect to a ranged response, invalid Content-Range, changed ETag with different representation and stale If-Range returning full HTTP 200."
   },
   "T22-003": {
     "status": "IN_PROGRESS",

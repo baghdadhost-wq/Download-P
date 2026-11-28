@@ -31,3 +31,20 @@ class FixtureTests(unittest.TestCase):
             with urlopen(url) as r:self.assertEqual(r.read(),b"")
             with self.assertRaises(HTTPError) as e:urlopen(Request(url,headers={"Range":"bytes=0-0"}))
             self.assertEqual(e.exception.code,416);e.exception.close()
+
+    def test_redirect_malformed_and_changing_identity(self):
+        with origin(b"abcd") as s:
+            base=f"http://127.0.0.1:{s.server_port}"
+            def get(path,**headers):
+                return urlopen(Request(base+path,headers={"Range":"bytes=0-1",**headers}))
+            with get("/redirect.bin") as r:
+                self.assertTrue(r.url.endswith("/parallel.bin"))
+                self.assertEqual((r.read(),r.headers["Content-Range"]),(b"ab","bytes 0-1/4"))
+            with get("/malformed.bin") as r:
+                self.assertEqual((r.status,r.headers["Content-Range"],r.read()),(206,"bytes 1-1/4",b"ab"))
+            with get("/changing.bin") as r:
+                old=r.headers["ETag"]; self.assertEqual(r.read(),b"ab")
+            with get("/changing.bin",**{"If-Range":old}) as r:
+                self.assertEqual(r.status,200)
+                self.assertNotEqual(r.headers["ETag"],old)
+                self.assertEqual(r.read(),bytes(x^255 for x in b"abcd"))

@@ -199,3 +199,5 @@ T00-003 advanced to TESTED after the 3/3 Swift package tests passed on Linux.
 | R18.19 | T04-007 | IN_PROGRESS | أولوية المستخدم: استمرار التنزيل عند الخروج من التطبيق والانتقال إلى تطبيق آخر. |
 
 Checkpoint 6: T22-001 VERIFIED using actual loopback HTTP responses. Native simulator delivery remains open; the fixture alone cannot establish background transfer behavior.
+
+T22-002 VERIFIED: the shared fixture now serves deterministic redirect, malformed range and validator-change paths. Four fixture tests passed. Transfer-engine rejection handling remains a separate app test.

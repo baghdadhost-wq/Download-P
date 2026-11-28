@@ -2,7 +2,7 @@
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import re
-from threading import Thread
+from threading import Lock, Thread
 import time
 
 ETAG = '"fixture-v1"'
@@ -24,17 +24,34 @@ def bounds(value, length):
 
 @contextmanager
 def origin(payload, *, on_span=None, before_body=None, delay=0):
+    revisions = 0
+    revision_lock = Lock()
     class Handler(BaseHTTPRequestHandler):
         def do_HEAD(self):
             self.serve(False)
         def do_GET(self):
             self.serve(True)
         def serve(self, body):
-            if self.path not in ("/single.bin","/parallel.bin"):
+            nonlocal revisions
+            if self.path == "/redirect.bin":
+                self.send_response(307)
+                self.send_header("Location","/parallel.bin")
+                self.send_header("Content-Length","0")
+                self.end_headers()
+                return
+            if self.path not in ("/single.bin","/parallel.bin","/malformed.bin","/changing.bin"):
                 self.send_error(404); return
+            tag = ETAG
+            content = payload
+            if self.path == "/changing.bin":
+                with revision_lock:
+                    revisions += 1
+                    if revisions > 1:
+                        tag = '"fixture-v2"'
+                        content = bytes(byte ^ 255 for byte in payload)
             header = self.headers.get("Range")
-            partial = bool(header and self.path == "/parallel.bin" and self.headers.get("If-Range",ETAG) == ETAG)
-            length = len(payload)
+            partial = bool(header and self.path != "/single.bin" and self.headers.get("If-Range",tag) == tag)
+            length = len(content)
             start,end = 0,length-1
             if partial:
                 try:
@@ -48,9 +65,10 @@ def origin(payload, *, on_span=None, before_body=None, delay=0):
                 if body and on_span:
                     on_span(start,end)
             self.send_response(206 if partial else 200)
-            self.send_header("ETag",ETAG)
+            self.send_header("ETag",tag)
             if partial:
-                self.send_header("Content-Range",f"bytes {start}-{end}/{length}")
+                reported_start = start+1 if self.path == "/malformed.bin" else start
+                self.send_header("Content-Range",f"bytes {reported_start}-{end}/{length}")
             self.send_header("Content-Length",str(end-start+1))
             self.end_headers()
             if not body:
@@ -58,7 +76,7 @@ def origin(payload, *, on_span=None, before_body=None, delay=0):
             if before_body and (not partial or (start,end)!=(0,0)) and not before_body():
                 return
             for pos in range(start,end+1,65536):
-                self.wfile.write(payload[pos:min(end+1,pos+65536)])
+                self.wfile.write(content[pos:min(end+1,pos+65536)])
                 if delay:
                     time.sleep(delay)
     server = ThreadingHTTPServer(("127.0.0.1",0),Handler)
