@@ -6,6 +6,9 @@ final class Lifecycle: NSObject, UIApplicationDelegate {
         if identifier == Transfers.identifier {
             Transfers.shared.backgroundFinished = completionHandler
             Transfers.shared.finishEvents()
+        } else if identifier == OfflineVideo.identifier {
+            OfflineVideo.shared.finished = completionHandler
+            OfflineVideo.shared.finishEvents()
         } else { completionHandler() }
     }
 }
@@ -57,15 +60,17 @@ struct Home: View {
                 .navigationTitle("التنزيلات").searchable(text:$search)
                 .toolbar { Button { adding = true } label: { Label("إضافة",systemImage:"plus") }.keyboardShortcut("n") }
             }.tabItem { Label("التنزيلات",systemImage:"arrow.down.circle") }
+            MediaScreen().tabItem { Label("الوسائط",systemImage:"play.rectangle") }
             BrowserScreen().tabItem { Label("المتصفح",systemImage:"globe") }
             NavigationStack {
                 Form {
                     Picker("المظهر",selection:$theme) { Text("النظام").tag(0); Text("فاتح").tag(1); Text("داكن").tag(2) }
                     AgentField()
+                    NavigationLink("تنزيل المواقع وتصفحها دون إنترنت") { SitesScreen() }
                     ShareLink(item:store.jobs.map { $0.url.absoluteString }.joined(separator:"\n")) { Label("تصدير الروابط",systemImage:"square.and.arrow.up") }
                 }.navigationTitle("الإعدادات")
             }.tabItem { Label("الإعدادات",systemImage:"gear") }
-        }.preferredColorScheme(theme == 0 ? nil : theme == 1 ? .light : .dark)
+        }.onAppear { Archives.shared.refreshDue() }.preferredColorScheme(theme == 0 ? nil : theme == 1 ? .light : .dark)
         .sheet(isPresented:$adding) { AddSheet() }
         .alert("تنبيه",isPresented:Binding(get:{store.notice != nil},set:{ if !$0 { store.notice = nil } })) { Button("حسنا") { store.notice = nil } } message: { Text(store.notice ?? "") }
     }
@@ -108,7 +113,7 @@ struct Details: View {
                 if [.queued,.running].contains(j.state) { Button("إيقاف مؤقت") { store.pause(id) } }
                 if [.paused,.failed].contains(j.state) {
                     TextField("رابط بديل (اختياري)",text:$replacement).keyboardType(.URL).textInputAutocapitalization(.never)
-                    Button("استئناف") { store.resume(id,replacement:URL(string:replacement)) }
+                    Button("استئناف") { if replacement.isEmpty { store.resume(id) } else if let u = URL(string:replacement), ["http","https"].contains(u.scheme ?? ""), u.host != nil { store.resume(id,replacement:u) } else { store.notice = "تحقق من الرابط البديل" } }
                 }
                 if j.state == .done {
                     ShareLink(item:store.file(j)) { Label("فتح أو مشاركة الملف",systemImage:"square.and.arrow.up") }

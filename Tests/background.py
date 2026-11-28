@@ -1,0 +1,56 @@
+"""Drive the installed app through its public URL scheme and verify bytes in Files."""
+import hashlib
+import http.server
+import os
+import pathlib
+import re
+import subprocess
+import threading
+import time
+import urllib.parse
+
+device = os.environ["DEVICE"]
+bundle = "com.baghdadhost.DownloadP"
+payload = bytes(range(256)) * 65536
+seen = []
+def sim(*args):
+    return subprocess.check_output(["xcrun", "simctl", *args], text=True).strip()
+
+class Fixture(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        span = self.headers.get("Range")
+        start, end = 0, len(payload) - 1
+        partial = span and self.path == "/parallel.bin"
+        if partial:
+            start, end = map(int, re.fullmatch(r"bytes=(\d+)-(\d+)", span).groups())
+            seen.append((start, end))
+        self.send_response(206 if partial else 200)
+        self.send_header("ETag", '"fixture-v1"')
+        if partial:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{len(payload)}")
+        self.send_header("Content-Length", str(end-start+1))
+        self.end_headers()
+        for pos in range(start, end+1, 65536):
+            self.wfile.write(payload[pos:min(end+1,pos+65536)])
+            time.sleep(.005)
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1",0),Fixture)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+container = pathlib.Path(sim("get_app_container",device,bundle,"data"))
+for name in ("parallel.bin","single.bin"):
+    sim("openurl",device,"downloadp://add?"+urllib.parse.urlencode({"url":f"http://127.0.0.1:{server.server_port}/{name}"}))
+    time.sleep(.8)
+    sim("launch",device,"com.apple.Preferences")
+    deadline = time.monotonic()+210
+    while time.monotonic() < deadline:
+        matches = list((container/"Documents").rglob(name))
+        if matches:
+            assert hashlib.sha256(matches[0].read_bytes()).digest()==hashlib.sha256(payload).digest()
+            break
+        time.sleep(1)
+    else:
+        raise AssertionError(f"{name} did not become available after switching apps")
+ranges = sorted((a,b) for a,b in seen if (a,b)!=(0,0))
+assert len(ranges)>1 and ranges[0][0]==0 and ranges[-1][1]==len(payload)-1
+assert all(a[1]+1==b[0] for a,b in zip(ranges,ranges[1:])), ranges
+print("Verified full and ranged fallback paths, SHA-256 and gap-free partition.")

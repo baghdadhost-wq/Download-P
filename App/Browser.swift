@@ -50,7 +50,8 @@ final class BrowserModel: NSObject, ObservableObject, WKNavigationDelegate {
             // Foundation applies domain, path, expiry and Secure rules on each request.
             for cookie in cookies { HTTPCookieStorage.shared.setCookie(cookie) }
             DispatchQueue.main.async {
-                Transfers.shared.add([url],queue:"Browser",lanes:4,date:.now,cellular:true)
+                if url.pathExtension.lowercased() == "m3u8" { OfflineVideo.shared.add(url,bitrate:0) }
+                else { Transfers.shared.add([url],queue:"Browser",lanes:4,date:.now,cellular:true) }
                 self.message = "تمت إضافة الرابط إلى التنزيلات"
             }
         }
