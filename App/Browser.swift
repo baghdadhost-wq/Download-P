@@ -10,6 +10,7 @@ private final class MediaLinkHandler:NSObject,WKScriptMessageHandler {
 }
 final class BrowserModel: NSObject, ObservableObject, WKNavigationDelegate {
     let web = WKWebView()
+    @Published var dash:URL?
     @Published var suggested:URL?
     @Published var links = [URL]()
     @Published var address = ""
@@ -26,15 +27,17 @@ final class BrowserModel: NSObject, ObservableObject, WKNavigationDelegate {
           const buttons = new WeakMap();
           function update() {
             for (const el of document.querySelectorAll('video,audio')) {
-              const src = el.currentSrc || el.src;
-              if (!/^https?:/i.test(src)) continue;
+              const direct = el.currentSrc || el.src;
+              const src = /^https?:/i.test(direct) ? direct : performance.getEntriesByType("resource").map(r=>r.name).reverse().find(x=>/[.](m3u8|mpd)(?:[?#]|$)/i.test(x));
+              if (!src || !/^https?:/i.test(src)) continue;
               let b = buttons.get(el);
               if (!b) {
                 b = document.createElement('button'); b.textContent = '⬇ Download P';
                 Object.assign(b.style,{position:'fixed',zIndex:2147483646,border:'none',borderRadius:'7px',background:'#12577a',color:'white',padding:'6px'});
-                b.onclick = e => { if (e.isTrusted) window.webkit.messageHandlers.mediaLink.postMessage(el.currentSrc || el.src) };
+                b.onclick = e => { if (e.isTrusted) window.webkit.messageHandlers.mediaLink.postMessage(b.dataset.downloadUrl) };
                 document.body.append(b); buttons.set(el,b);
               }
+              b.dataset.downloadUrl = src;
               const rect = el.getBoundingClientRect();
               b.style.display = rect.width > 64 && rect.height > 16 && rect.bottom > 0 && rect.top < innerHeight ? 'block':'none';
               b.style.top = Math.max(0,rect.top+6)+'px'; b.style.left = Math.max(0,rect.left+6)+'px';
@@ -84,7 +87,7 @@ final class BrowserModel: NSObject, ObservableObject, WKNavigationDelegate {
         let page = web.url
         web.evaluateJavaScript("""
         Array.from(new Set(Array.from(document.querySelectorAll('video,audio,source,a[href],img[src]'))
-          .flatMap(e => [e.currentSrc,e.src,e.href]).filter(x => x && /^https?:/i.test(x)))).slice(0,2000)
+          .flatMap(e => [e.currentSrc,e.src,e.href]).concat(performance.getEntriesByType("resource").map(r=>r.name).filter(x=>/[.](m3u8|mpd|mp4|webm|mp3|m4a)(?:[?#]|$)/i.test(x))).filter(x => x && /^https?:/i.test(x)))).slice(0,2000)
         """) { result,error in
             guard page == self.web.url else { return }
             if let strings = result as? [String] { self.links = strings.compactMap(URL.init(string:)) }
@@ -96,6 +99,7 @@ final class BrowserModel: NSObject, ObservableObject, WKNavigationDelegate {
             // Foundation applies domain, path, expiry and Secure rules on each request.
             for cookie in cookies { HTTPCookieStorage.shared.setCookie(cookie) }
             DispatchQueue.main.async {
+                if url.pathExtension.lowercased() == "mpd" { self.dash = url;return }
                 if url.pathExtension.lowercased() == "m3u8" { OfflineVideo.shared.add(url,bitrate:0) }
                 else { Transfers.shared.add([url],queue:"Browser",lanes:4,date:.now,cellular:true) }
                 self.message = "تمت إضافة الرابط إلى التنزيلات"
@@ -125,6 +129,7 @@ struct BrowserScreen: View {
                 }.buttonStyle(.borderedProminent).padding()
             }
         }.onAppear { model.capture = { [weak model] url in model?.download(url) } }
+        .sheet(isPresented:Binding(get:{model.dash != nil},set:{if !$0 { model.dash = nil }})) { NavigationStack { DashScreen(initialURL:model.dash) } }
         .confirmationDialog("تنزيل الوسائط",isPresented:Binding(get:{model.suggested != nil},set:{if !$0 {model.suggested = nil}}),presenting:model.suggested) { u in
             Button("تنزيل") {model.download(u)}
         } message:{u in Text(u.lastPathComponent)}

@@ -124,6 +124,7 @@ struct DashScreen:View {
     @State private var message = ""
     @AppStorage("dashJobs") private var jobsData = Data()
     private struct Group:Codable,Identifiable { var id = UUID(); var video:[UUID]; var audio:[UUID] }
+    init(initialURL:URL? = nil) { _raw = State(initialValue:initialURL?.absoluteString ?? "") }
     private var groups:[Group] { (try? JSONDecoder().decode([Group].self,from:jobsData)) ?? [] }
     var body:some View {
         Form {

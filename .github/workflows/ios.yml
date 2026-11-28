@@ -13,6 +13,10 @@ jobs:
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for v in json.load(sys.stdin)["devices"].values() for d in v if d["name"].startswith("iPhone")))')
           echo "DEVICE=$DEVICE" >> "$GITHUB_ENV"
           xcrun simctl boot "$DEVICE"
+      - name: Check integration package and CLI
+        run: |
+          swift build
+          python3 Tools/downloadp.py --help
       - name: Generate Xcode project
         run: |
           command -v xcodegen || brew install xcodegen
@@ -31,6 +35,11 @@ jobs:
       - name: Verify background downloads on iPhone simulator
         run: |
           xcrun simctl bootstatus "$DEVICE" -b
-          xcodebuild -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages" -project DownloadP.xcodeproj -scheme DownloadP -configuration Debug -destination "id=$DEVICE" -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages" -project DownloadP.xcodeproj -scheme DownloadP -configuration Debug -destination "id=$DEVICE" -derivedDataPath simbuild CODE_SIGN_IDENTITY=- build
           xcrun simctl install "$DEVICE" simbuild/Build/Products/Debug-iphonesimulator/DownloadP.app
-          python3 Tests/background.py
+          python3 -u Tests/background.py
+      - name: Diagnose simulator failure
+        if: failure() && env.DEVICE != ''
+        run: |
+          xcrun simctl spawn "$DEVICE" log show --last 6m --style compact --predicate 'process == "DownloadP" OR (process == "nsurlsessiond" AND eventMessage CONTAINS[c] "DownloadP")' | tail -180
+          ls -lt ~/Library/Logs/DiagnosticReports/ | head -20

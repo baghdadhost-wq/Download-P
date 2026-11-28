@@ -83,7 +83,20 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             let manifest = root.appendingPathComponent("jobs.json")
             if fm.fileExists(atPath: manifest.path) {
                 jobs = try JSONDecoder().decode([Transfer].self, from: Data(contentsOf: manifest))
+                for i in jobs.indices where jobs[i].state != .done {
+                    for k in jobs[i].pieces.indices where jobs[i].pieces[k].complete {
+                        let p = jobs[i].pieces[k]
+                        let stored = (try? fm.attributesOfItem(atPath:part(p.id).path)[.size]) as? NSNumber
+                        if stored?.int64Value != p.end-p.start+1 {
+                            jobs[i].pieces[k].complete = false
+                            if !jobs[i].parallel { jobs[i].pieces[k].end = -1 }
+                        }
+                    }
+                }
             }
+            var partsFolder = root
+            var properties = URLResourceValues(); properties.isExcludedFromBackup = true
+            try? partsFolder.setResourceValues(properties)
         } catch { notice = error.localizedDescription; return }
         session.getAllTasks { tasks in
             DispatchQueue.main.async {
@@ -94,7 +107,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                     self.active[key] = task
                     if task.state == .suspended { task.resume() }
                 }
-                self.timer = Timer.scheduledTimer(withTimeInterval:30,repeats:true) { [weak self] _ in self?.applyWindows() }
+                self.timer = Timer.scheduledTimer(withTimeInterval:30,repeats:true) { [weak self] _ in self?.applyWindows(); Task { @MainActor in SyncSources.shared.due() } }
                 self.ready = true
                 self.pump()
             }
@@ -125,6 +138,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             }
             j.earliest = date
             j.cellular = cellular
+            if UserDefaults.standard.bool(forKey:"semantic"),j.category == "Other" { j.customCategory = SemanticCategory.guess(name) }
             j.expectedHash = hash
             j.inboxKey = inboxKey
             jobs.append(j); added.append(j.id)
@@ -260,6 +274,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                 }
             }
             let pending = jobs[i].pieces.filter { !$0.complete }
+            if pending.isEmpty && merging.contains(jobs[i].id) { continue }
             guard save() else { return }
             if pending.isEmpty { merge(i); continue }
             for piece in pending where active[piece.id] == nil && !awaitingResume.contains(piece.id) {

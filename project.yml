@@ -19,6 +19,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.baghdadhost.DownloadP
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: Amber
         INFOPLIST_FILE: App/Info.plist
         CODE_SIGN_ENTITLEMENTS: Shared/Groups.entitlements
   DownloadPShare:

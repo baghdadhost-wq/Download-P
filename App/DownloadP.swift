@@ -40,6 +40,7 @@ struct Home: View {
     @Environment(\.scenePhase) private var phase
     @State private var adding = false
     @AppStorage("fileOrder") var order = 0
+    @AppStorage("semantic") var semantic = false
     @AppStorage("theme") var theme = 0
     var body: some View {
         TabView {
@@ -77,6 +78,11 @@ struct Home: View {
             NavigationStack {
                 Form {
                     Picker("المظهر",selection:$theme) { Text("النظام").tag(0); Text("فاتح").tag(1); Text("داكن").tag(2) }
+                    Button("تبديل أيقونة التطبيق") {
+                        UIApplication.shared.setAlternateIconName(UIApplication.shared.alternateIconName == nil ? "Amber" : nil) { e in if let e { DispatchQueue.main.async { store.notice = e.localizedDescription } } }
+                    }
+                    Toggle("تصنيف الأسماء بالذكاء المحلي",isOn:$semantic)
+                    NavigationLink("مزامنة الملفات") { SyncScreen() }
                     AgentField()
                     NavigationLink("الشبكة والإشعارات والموارد") { NetworkSettings() }
                     NavigationLink("الجداول وحدود البيانات") { PolicyScreen() }
@@ -86,10 +92,11 @@ struct Home: View {
                     NavigationLink("BitTorrent و Magnet") { TorrentRemote() }
                     NavigationLink("لوحة التحكم و REST API") { ControlPanel() }
                     NavigationLink("تنزيل المواقع وتصفحها دون إنترنت") { SitesScreen() }
+                    Link("إصدارات التطبيق وملفات البناء",destination:URL(string:"https://github.com/baghdadhost-wq/Download-P/actions/workflows/ios.yml")!)
                     ShareLink(item:store.jobs.map { $0.url.absoluteString }.joined(separator:"\n")) { Label("تصدير الروابط",systemImage:"square.and.arrow.up") }
                 }.navigationTitle("الإعدادات")
             }.tabItem { Label("الإعدادات",systemImage:"gear") }
-        }.onAppear { Archives.shared.refreshDue(); store.importShares() }.onChange(of:phase) { _,state in if state == .active { store.importShares(); Archives.shared.refreshDue() } }.preferredColorScheme(theme == 0 ? nil : theme == 1 ? .light : .dark)
+        }.onAppear { Archives.shared.refreshDue(); SyncSources.shared.due(); store.importShares() }.onChange(of:phase) { _,state in if state == .active { store.importShares(); Archives.shared.refreshDue(); SyncSources.shared.due() } }.preferredColorScheme(theme == 0 ? nil : theme == 1 ? .light : .dark)
         .sheet(isPresented:$adding) { AddSheet() }
         .alert("تنبيه",isPresented:Binding(get:{store.notice != nil},set:{ if !$0 { store.notice = nil } })) { Button("حسنا") { store.notice = nil } } message: { Text(store.notice ?? "") }
     }
@@ -130,6 +137,7 @@ struct Row: View {
 struct Details: View {
     @EnvironmentObject var store: Transfers
     let id: UUID
+    @State private var exportFile = false
     @State private var newName = ""
     @State private var category = ""
     @State private var replacement = ""
@@ -146,6 +154,7 @@ struct Details: View {
                     Button("استئناف") { if replacement.isEmpty { store.resume(id) } else if let u = URL(string:replacement), ["http","https"].contains(u.scheme ?? ""), u.host != nil { store.resume(id,replacement:u) } else { store.notice = "تحقق من الرابط البديل" } }
                 }
                 if j.state == .done {
+                    Button("حفظ نسخة في مجلد أختاره") {exportFile = true}.sheet(isPresented:$exportFile){ExportFile(url:store.file(j))}
                     ShareLink(item:store.file(j)) { Label("فتح أو مشاركة الملف",systemImage:"square.and.arrow.up") }
                     TextField("اسم الملف",text:$newName)
                     TextField("التصنيف",text:$category)

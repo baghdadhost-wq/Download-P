@@ -17,7 +17,7 @@ private func fetchFTP(_ url:URL,to destination:URL,user:String,password:String)t
     while true {
         let n = CFReadStreamRead(stream,&buffer,65536)
         if n == 0 { break }
-        guard n > 0 else { throw Failure(CFReadStreamCopyError(stream).map{CFErrorCopyDescription($0) as String} ?? "FTP error") }
+        guard n > 0 else { throw Failure("FTP · "+String(describing:CFReadStreamCopyError(stream))) }
         try out.write(contentsOf:Data(buffer.prefix(n)))
     }
 }

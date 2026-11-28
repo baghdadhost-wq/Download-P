@@ -8,13 +8,14 @@ import re
 import subprocess
 import threading
 import time
-import urllib.parse
+
 
 device = os.environ["DEVICE"]
 bundle = "com.baghdadhost.DownloadP"
 payload = bytes(range(256)) * 65536
 seen = []
 started = threading.Event()
+switched = threading.Event()
 def sim(*args):
     return subprocess.check_output(["xcrun", "simctl", *args], text=True).strip()
 
@@ -34,6 +35,9 @@ class Fixture(http.server.BaseHTTPRequestHandler):
             self.send_header("Content-Range", f"bytes {start}-{end}/{len(payload)}")
         self.send_header("Content-Length", str(end-start+1))
         self.end_headers()
+        if not partial or end > 0:
+            if not switched.wait(90):
+                return
         for pos in range(start, end+1, 65536):
             self.wfile.write(payload[pos:min(end+1,pos+65536)])
             time.sleep(.035)
@@ -46,10 +50,12 @@ def diagnostics():
     return str([(str(p),p.read_text()[:3000]) for p in manifests])+str(seen)
 for name in ("parallel.bin","single.bin"):
     started.clear()
+    switched.clear()
     sim("launch","--terminate-running-process",device,bundle,"-DownloadPTestURL",f"http://127.0.0.1:{server.server_port}/{name}")
     if not started.wait(90):
         raise AssertionError("No initial transfer: "+diagnostics())
     sim("launch",device,"com.apple.Preferences")
+    switched.set()
     deadline = time.monotonic()+210
     while time.monotonic() < deadline:
         matches = list((container/"Documents").rglob(name))
