@@ -4,8 +4,8 @@
     "evidence": "python3 scripts/check_inventory.py passed: 285 cards, 31 baseline files preserved, including README prefix. Objective-by-objective source review in task-state.json. Build regression captured in TESTS.md."
   },
   "T00-002": {
-    "status": "IN_PROGRESS",
-    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
+    "status": "VERIFIED",
+    "evidence": "Selected iOS/iPadOS 17 and client macOS 13. LIMITATIONS.md defines API availability and alternatives. Tests/test_platform.py passed actual configs and three drift cases. Runtime device acceptance remains separate."
   },
   "T00-003": {
     "status": "IN_PROGRESS",
@@ -797,7 +797,7 @@
   },
   "T16-005": {
     "status": "IN_PROGRESS",
-    "evidence": "FTP stream implementation in ExtraSources.swift fails to compile at baseline. See CI run 46110845389."
+    "evidence": "Corrected three CFNetwork compilation errors from CI 46110845389. Await matching Release build and actual FTP transfer tests."
   },
   "T16-006": {
     "status": "NOT_STARTED",

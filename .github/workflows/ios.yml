@@ -1,5 +1,11 @@
 name: Build iOS
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths-ignore:
+      - '**/*.md'
+      - 'task-state.json'
+      - 'TASK_INDEX.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

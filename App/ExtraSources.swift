@@ -3,11 +3,14 @@ import CFNetwork
 import UniformTypeIdentifiers
 
 private func fetchFTP(_ url:URL,to destination:URL,user:String,password:String)throws {
-    guard let reference = CFReadStreamCreateWithFTPURL(nil,url as CFURL) else { throw Failure("تعذر إنشاء اتصال FTP") }
-    let stream = reference.takeRetainedValue()
+    let stream = CFReadStreamCreateWithFTPURL(nil,url as CFURL).takeRetainedValue()
     if !user.isEmpty {
-        CFReadStreamSetProperty(stream,kCFStreamPropertyFTPUserName,user as CFString)
-        CFReadStreamSetProperty(stream,kCFStreamPropertyFTPPassword,password as CFString)
+        let userKey = CFStreamPropertyKey(rawValue:kCFStreamPropertyFTPUserName)
+        let passwordKey = CFStreamPropertyKey(rawValue:kCFStreamPropertyFTPPassword)
+        guard CFReadStreamSetProperty(stream,userKey,user as CFString),
+              CFReadStreamSetProperty(stream,passwordKey,password as CFString) else {
+            throw Failure("تعذر إعداد بيانات دخول FTP")
+        }
     }
     guard CFReadStreamOpen(stream) else { throw Failure("تعذر فتح FTP") }
     defer {CFReadStreamClose(stream)}
