@@ -28,6 +28,6 @@ jobs:
           export DEVICE
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b
-          xcodebuild -project DownloadP.xcodeproj -scheme DownloadP -destination "id=$DEVICE" -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project DownloadP.xcodeproj -scheme DownloadP -configuration Debug -destination "id=$DEVICE" -derivedDataPath simbuild CODE_SIGNING_ALLOWED=NO build
           xcrun simctl install "$DEVICE" simbuild/Build/Products/Debug-iphonesimulator/DownloadP.app
           python3 Tests/background.py

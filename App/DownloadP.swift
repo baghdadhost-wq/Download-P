@@ -68,6 +68,7 @@ struct Home: View {
                     AgentField()
                     NavigationLink("الجداول وحدود البيانات") { PolicyScreen() }
                     NavigationLink("بيانات الدخول") { LoginScreen() }
+                    NavigationLink("خوادم WebDAV و SFTP") { RemoteFiles() }
                     NavigationLink("لوحة التحكم و REST API") { ControlPanel() }
                     NavigationLink("تنزيل المواقع وتصفحها دون إنترنت") { SitesScreen() }
                     ShareLink(item:store.jobs.map { $0.url.absoluteString }.joined(separator:"\n")) { Label("تصدير الروابط",systemImage:"square.and.arrow.up") }

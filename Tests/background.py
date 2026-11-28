@@ -13,6 +13,7 @@ device = os.environ["DEVICE"]
 bundle = "com.baghdadhost.DownloadP"
 payload = bytes(range(256)) * 65536
 seen = []
+started = threading.Event()
 def sim(*args):
     return subprocess.check_output(["xcrun", "simctl", *args], text=True).strip()
 
@@ -24,6 +25,8 @@ class Fixture(http.server.BaseHTTPRequestHandler):
         if partial:
             start, end = map(int, re.fullmatch(r"bytes=(\d+)-(\d+)", span).groups())
             seen.append((start, end))
+        if not partial or end > 0:
+            started.set()
         self.send_response(206 if partial else 200)
         self.send_header("ETag", '"fixture-v1"')
         if partial:
@@ -32,14 +35,15 @@ class Fixture(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         for pos in range(start, end+1, 65536):
             self.wfile.write(payload[pos:min(end+1,pos+65536)])
-            time.sleep(.005)
+            time.sleep(.035)
 
 server = http.server.ThreadingHTTPServer(("127.0.0.1",0),Fixture)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 container = pathlib.Path(sim("get_app_container",device,bundle,"data"))
 for name in ("parallel.bin","single.bin"):
+    started.clear()
     sim("openurl",device,"downloadp://add?"+urllib.parse.urlencode({"url":f"http://127.0.0.1:{server.server_port}/{name}"}))
-    time.sleep(.8)
+    assert started.wait(90), "The foreground download never started"
     sim("launch",device,"com.apple.Preferences")
     deadline = time.monotonic()+210
     while time.monotonic() < deadline:
