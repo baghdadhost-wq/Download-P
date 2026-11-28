@@ -29,7 +29,10 @@ struct Transfer: Codable, Identifiable {
     var created = Date()
     var earliest = Date.distantPast
     var cellular = true
+    var customCategory: String?
+    var modelPath: String?
     var category: String {
+        if let customCategory { return customCategory }
         switch (name as NSString).pathExtension.lowercased() {
         case "mp4","mov","webm","m4v": return "Video"
         case "mp3","wav","flac","m4a": return "Audio"
@@ -52,6 +55,8 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     @Published var notice: String?
     var backgroundFinished: (() -> Void)?
     private var ready = false
+    private var timer: Timer?
+    private var rateSlot = Date.distantPast
     private var active = [UUID:URLSessionDownloadTask]()
     private var samples = [UUID:(Date,Int64)]()
     private let assembly = DispatchQueue(label: "DownloadP.merge", qos: .utility)
@@ -81,13 +86,15 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                     self.active[key] = task
                     if task.state == .suspended { task.resume() }
                 }
+                self.timer = Timer.scheduledTimer(withTimeInterval:30,repeats:true) { [weak self] _ in self?.applyWindows() }
                 self.ready = true
                 self.pump()
             }
         }
     }
     func file(_ j: Transfer) -> URL {
-        library.appendingPathComponent(j.category).appendingPathComponent(j.id.uuidString).appendingPathComponent(j.name)
+        if let path = j.modelPath { return library.appendingPathComponent("HuggingFace").appendingPathComponent(path) }
+        return library.appendingPathComponent(j.category).appendingPathComponent(j.id.uuidString).appendingPathComponent(j.name)
     }
     private func part(_ p: UUID) -> URL { root.appendingPathComponent(p.uuidString) }
     @discardableResult private func save() -> Bool {
@@ -101,6 +108,12 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             let leaf = url.lastPathComponent
             let name = ["",".","..","/"].contains(leaf) || leaf.contains("/") ? "download" : leaf
             var j = Transfer(url: url, name: name, queue: queue, lanes: min(32,max(1,lanes)))
+            let path = url.pathComponents.filter { $0 != "/" }
+            if url.host?.lowercased() == "huggingface.co", path.count >= 5, path[2] == "resolve",
+               path[3].count == 40, path[3].allSatisfy(\.isHexDigit),
+               path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && !$0.contains("/") && !$0.contains("\\") }) {
+                j.modelPath = ([path[0],path[1],path[3]] + Array(path.dropFirst(4))).joined(separator:"/")
+            }
             j.earliest = date
             j.cellular = cellular
             j.expectedHash = hash
@@ -140,8 +153,53 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     func move(_ id: UUID, queue: String) {
         if let i = jobs.firstIndex(where: { $0.id == id }) { jobs[i].queue = queue; save(); pump() }
     }
+    func organize(_ id:UUID,name:String,category:String) {
+        guard let i = jobs.firstIndex(where:{$0.id == id}),jobs[i].state == .done else { return }
+        let valid = [name,category].allSatisfy { !$0.isEmpty && $0 != "." && $0 != ".." && !$0.contains("/") }
+        guard valid else { notice = "اختر اسم ملف وتصنيفا صالحين"; return }
+        let old = file(jobs[i])
+        var updated = jobs[i]
+        updated.name = name; updated.customCategory = category; updated.modelPath = nil
+        let dest = file(updated)
+        do {
+            if old != dest {
+                try fm.createDirectory(at:dest.deletingLastPathComponent(),withIntermediateDirectories:true)
+                try fm.moveItem(at:old,to:dest)
+            }
+            jobs[i] = updated; save()
+        } catch { notice = error.localizedDescription }
+    }
     func prioritize(_ id: UUID) {
         if let i = jobs.firstIndex(where: { $0.id == id }) { let j = jobs.remove(at:i); jobs.insert(j, at:0); save(); pump() }
+    }
+    func applyWindows() {
+        guard ready else { return }
+        for i in jobs.indices where jobs[i].state == .running && !merging.contains(jobs[i].id) && !Rules.open(jobs[i].queue,at:Date()) {
+            if jobs[i].pieces.contains(where:{ !$0.complete && active[$0.id]?.state == .running && (active[$0.id]?.earliestBeginDate ?? .distantPast) < Date() }) {
+                cancelPending(i)
+            }
+        }
+        pump()
+    }
+    private func book(_ bytes:Int64, after start:Date, defaults:UserDefaults = .standard)->Date {
+        var slot = start
+        let cap = min(1048576,max(0,defaults.integer(forKey:"quotaMiB")))*1048576
+        if cap > 0 {
+            var day = Calendar.current.startOfDay(for:start)
+            var key = "quota."+String(Int(day.timeIntervalSince1970))
+            var used = defaults.integer(forKey:key)
+            while used > 0 && Int64(used)+bytes > Int64(cap) {
+                guard let next = Calendar.current.date(byAdding:.day,value:1,to:day) else { break }
+                day = next; key = "quota."+String(Int(day.timeIntervalSince1970)); used = defaults.integer(forKey:key)
+            }
+            defaults.set(used+Int(bytes),forKey:key); slot = max(slot,day)
+        }
+        let rate = min(1048576,max(0,defaults.integer(forKey:"rateKiB")))
+        if rate > 0 {
+            slot = max(slot,rateSlot)
+            rateSlot = slot.addingTimeInterval(Double(bytes)/Double(rate*1024))
+        }
+        return slot
     }
     func pump() {
         guard ready else { return }
@@ -158,7 +216,8 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                 for _ in 0..<max(0,jobs[i].lanes-inFlight) where jobs[i].cursor < jobs[i].total {
                     let j = jobs[i]
                     let remaining = j.total-j.cursor
-                    let length = min(remaining,max(1048576,min(33554432,remaining / Int64(j.lanes*2))))
+                    let quota = Int64(min(1048576,max(0,UserDefaults.standard.integer(forKey:"quotaMiB"))))*1048576
+                    let length = min(quota > 0 ? quota : Int64.max,remaining,max(1048576,min(33554432,remaining / Int64(j.lanes*2))))
                     jobs[i].pieces.append(Piece(start:j.cursor,end:j.cursor+length-1))
                     jobs[i].cursor += length
                 }
@@ -178,7 +237,9 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                 }
                 let task = session.downloadTask(with:req)
                 task.taskDescription = piece.id.uuidString
-                task.earliestBeginDate = max(jobs[i].earliest,Date().addingTimeInterval(piece.failures == 0 ? 0 : pow(2,Double(piece.failures))))
+                let earliest = max(jobs[i].earliest,Date().addingTimeInterval(piece.failures == 0 ? 0 : pow(2,Double(piece.failures))))
+                let slot = piece.end >= 0 ? book(piece.end-piece.start+1,after:earliest) : earliest
+                task.earliestBeginDate = Rules.nextOpening(jobs[i].queue,after:slot)
                 active[piece.id] = task
                 task.resume()
             }
@@ -300,6 +361,14 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
         }
     }
     private var drained = false
+    func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        let s = challenge.protectionSpace
+        guard !s.isProxy(), s.protocol?.lowercased() == "https", challenge.previousFailureCount == 0,
+              [NSURLAuthenticationMethodHTTPBasic,NSURLAuthenticationMethodHTTPDigest,NSURLAuthenticationMethodNTLM,NSURLAuthenticationMethodNegotiate].contains(s.authenticationMethod),
+              let data = Vault.data("login."+s.host.lowercased()+".\(s.port)"),
+              let login = try? JSONDecoder().decode(Login.self,from:data) else { completionHandler(.performDefaultHandling,nil); return }
+        completionHandler(.useCredential,URLCredential(user:login.user,password:login.password,persistence:.forSession))
+    }
     func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {
         drained = true; finishEvents()
     }

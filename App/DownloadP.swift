@@ -66,6 +66,9 @@ struct Home: View {
                 Form {
                     Picker("المظهر",selection:$theme) { Text("النظام").tag(0); Text("فاتح").tag(1); Text("داكن").tag(2) }
                     AgentField()
+                    NavigationLink("الجداول وحدود البيانات") { PolicyScreen() }
+                    NavigationLink("بيانات الدخول") { LoginScreen() }
+                    NavigationLink("لوحة التحكم و REST API") { ControlPanel() }
                     NavigationLink("تنزيل المواقع وتصفحها دون إنترنت") { SitesScreen() }
                     ShareLink(item:store.jobs.map { $0.url.absoluteString }.joined(separator:"\n")) { Label("تصدير الروابط",systemImage:"square.and.arrow.up") }
                 }.navigationTitle("الإعدادات")
@@ -103,6 +106,8 @@ struct Row: View {
 struct Details: View {
     @EnvironmentObject var store: Transfers
     let id: UUID
+    @State private var newName = ""
+    @State private var category = ""
     @State private var replacement = ""
     @State private var queue = ""
     var body: some View {
@@ -117,6 +122,9 @@ struct Details: View {
                 }
                 if j.state == .done {
                     ShareLink(item:store.file(j)) { Label("فتح أو مشاركة الملف",systemImage:"square.and.arrow.up") }
+                    TextField("اسم الملف",text:$newName)
+                    TextField("التصنيف",text:$category)
+                    Button("حفظ الاسم والتصنيف") { store.organize(id,name:newName.isEmpty ? j.name : newName,category:category.isEmpty ? j.category : category) }
                     Text(j.digest ?? "").font(.caption.monospaced()).textSelection(.enabled)
                 }
                 LabeledContent("التصنيف",value:j.category)
