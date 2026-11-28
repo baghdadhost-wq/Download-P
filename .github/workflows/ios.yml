@@ -21,7 +21,7 @@ jobs:
           xcrun simctl boot "$DEVICE"
       - name: Check integration package and CLI
         run: |
-          swift build
+          swift test
           python3 Tools/downloadp.py --help
       - name: Generate Xcode project
         run: |

@@ -34,3 +34,5 @@ Document existing architecture, module boundaries, state machine, persistence an
 نقل HTTP وHLS موكل للنظام. يستمر النقل المؤهل عند تعليق التطبيق، بينما يمكن للإغلاق القسري أن يلغي مهامه. خادم REST والزحف ومراقبة الموارد وتصدير DASH تحتاج وقت معالجة داخل التطبيق. فتح نافذة ثانية، أو ظهور الإشعار، أو نجاح Xcode لا يبرهن على وصول بيانات أثناء التعليق. تمر مواعيد الخلفية عبر earliestBeginDate ويحدد النظام موعد التنفيذ الفعلي.
 
 [دليل Apple للتنزيلات الخلفية](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background) · [أسباب إلغاء المهمة الخلفية](https://developer.apple.com/documentation/foundation/url-session-background-task-cancellation-reasons)
+
+T00-003 introduces DownloadPCore for the transfer storage layout. The iOS target imports that local package. The production Transfers initializer retains the same two system directories and background session identifier; its designated initializer accepts directories, a FileManager and a session-configuration factory. The reusable REST client accepts a URLSession with .shared as its default. PackageTests exercises these seams.

@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import DownloadPCore
 import CryptoKit
 import UserNotifications
 
@@ -48,9 +49,10 @@ struct Transfer: Codable, Identifiable {
 final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     static let shared = Transfers()
     static let identifier = "com.baghdadhost.DownloadP.transfers"
-    let fm = FileManager.default
-    lazy var root = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Transfers")
-    lazy var library = fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    let fm: FileManager
+    let root: URL
+    let library: URL
+    private let makeConfiguration: () -> URLSessionConfiguration
     @Published var jobs = [Transfer]()
     @Published var bytes = [UUID:Int64]()
     @Published var rates = [UUID:Double]()
@@ -65,7 +67,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     private let assembly = DispatchQueue(label: "DownloadP.merge", qos: .utility)
     private var merging = Set<UUID>()
     private lazy var session: URLSession = {
-        let c = URLSessionConfiguration.background(withIdentifier: Self.identifier)
+        let c = makeConfiguration()
         c.httpMaximumConnectionsPerHost = 32
         let prefs = UserDefaults.standard
         let mode = prefs.integer(forKey:"proxyMode"), port = prefs.integer(forKey:"proxyPort")
@@ -76,7 +78,22 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
         c.isDiscretionary = false
         return URLSession(configuration: c, delegate: self, delegateQueue: .main)
     }()
-    override init() {
+    override convenience init() {
+        let fm = FileManager.default
+        let support = fm.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0]
+        let documents = fm.urls(for:.documentDirectory,in:.userDomainMask)[0]
+        // These two system directories are distinct file URLs on iOS.
+        let directories = try! TransferDirectories(applicationSupport:support,documents:documents)
+        self.init(directories:directories,fileManager:fm,configuration:{
+            URLSessionConfiguration.background(withIdentifier:Transfers.identifier)
+        })
+    }
+
+    init(directories:TransferDirectories, fileManager:FileManager, configuration:@escaping () -> URLSessionConfiguration) {
+        self.fm = fileManager
+        self.root = directories.parts
+        self.library = directories.downloads
+        self.makeConfiguration = configuration
         super.init()
         do {
             try fm.createDirectory(at: root, withIntermediateDirectories: true)

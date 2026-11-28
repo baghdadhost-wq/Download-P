@@ -8,8 +8,8 @@
     "evidence": "Selected iOS/iPadOS 17 and client macOS 13. LIMITATIONS.md defines API availability and alternatives. Tests/test_platform.py passed actual configs and three drift cases. Runtime device acceptance remains separate."
   },
   "T00-003": {
-    "status": "IN_PROGRESS",
-    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
+    "status": "TESTED",
+    "evidence": "swift test on Swift 6.1.2 Linux: 3 XCTest cases passed (session injection, unchanged paths, invalid storage). Native iOS integration build pending."
   },
   "T00-004": {
     "status": "IN_PROGRESS",

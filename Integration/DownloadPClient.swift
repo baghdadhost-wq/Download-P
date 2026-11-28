@@ -14,9 +14,10 @@ public struct DownloadPClient {
     }
     private let origin:URL
     private let token:String
-    public init(origin:URL,token:String)throws {
+    private let session: URLSession
+    public init(origin:URL,token:String,session:URLSession = .shared)throws {
         guard let host = origin.host,origin.scheme == "https" || (origin.scheme == "http" && ["127.0.0.1","localhost"].contains(host)) else {throw URLError(.secureConnectionFailed)}
-        self.origin = origin;self.token = token
+        self.origin = origin;self.token = token;self.session = session
     }
     public static func launchURL(for download:URL)->URL? {
         guard ["http","https"].contains(download.scheme ?? ""),download.host != nil else {return nil}
@@ -37,7 +38,7 @@ public struct DownloadPClient {
         request.httpMethod = method;request.httpBody = body
         request.setValue("Bearer "+token,forHTTPHeaderField:"Authorization")
         if body != nil {request.setValue("application/json",forHTTPHeaderField:"Content-Type")}
-        let (data,response) = try await URLSession.shared.data(for:request)
+        let (data,response) = try await session.data(for:request)
         guard let http = response as? HTTPURLResponse,(200..<300).contains(http.statusCode) else { throw URLError(.badServerResponse) };return data
     }
 }

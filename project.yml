@@ -14,6 +14,8 @@ targets:
     sources: [App, Shared/ShareInbox.swift]
     dependencies:
       - target: DownloadPShare
+      - package: LocalDownloadP
+        product: DownloadPCore
       - package: SwiftSoup
       - package: SwiftSFTP
     settings:
@@ -40,6 +42,8 @@ schemes:
         DownloadP: all
 
 packages:
+  LocalDownloadP:
+    path: .
   SwiftSoup:
     url: https://github.com/scinfu/SwiftSoup.git
     exactVersion: 2.6.0
