@@ -215,3 +215,5 @@ T00-006 TESTED: queued, paused, resumed, failed and completed events now use a s
 T00-003 VERIFIED following successful native integration run 46198673734. This run passed the simulator transfer test; older run 46198510967 timed out during segmented transfer.
 
 T00-004 VERIFIED. The scheduler, pause, retry, failure and merge paths use the same portable state machine. All 25 state pairs and the persisted representation were exercised.
+
+T00-005 VERIFIED. Versioned manifest snapshots retain the prior readable generation. Damaged or unsupported snapshots cannot be silently replaced by an empty download list. Thirteen Swift cases passed.

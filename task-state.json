@@ -16,8 +16,8 @@
     "evidence": "TransferStateTests cover all 25 transition pairs, unchanged state after rejection, historical JSON strings, and unknown state rejection. App uses the same state machine for start/pause/resume/fail/finish. 10 Swift tests passed."
   },
   "T00-005": {
-    "status": "IN_PROGRESS",
-    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
+    "status": "VERIFIED",
+    "evidence": "ManifestTests: 3 real-filesystem cases for legacy migration, atomic rotation, missing/corrupt primary, future schema and refusal to overwrite unreadable state. 13 Swift tests passed. Engine reads and writes this single-writer store."
   },
   "T00-006": {
     "status": "TESTED",

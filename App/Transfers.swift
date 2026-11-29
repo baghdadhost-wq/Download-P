@@ -45,6 +45,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     let fm: FileManager
     let root: URL
     let library: URL
+    private let manifest: ManifestStore<Transfer>
     private let makeConfiguration: () -> URLSessionConfiguration
     @Published var jobs = [Transfer]()
     @Published var bytes = [UUID:Int64]()
@@ -101,13 +102,13 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
         self.fm = fileManager
         self.root = directories.parts
         self.library = directories.downloads
+        self.manifest = ManifestStore(directory:directories.parts,files:fileManager)
         self.makeConfiguration = configuration
         super.init()
         do {
             try fm.createDirectory(at: root, withIntermediateDirectories: true)
-            let manifest = root.appendingPathComponent("jobs.json")
-            if fm.fileExists(atPath: manifest.path) {
-                jobs = try JSONDecoder().decode([Transfer].self, from: Data(contentsOf: manifest))
+            jobs = try manifest.load()
+            if !jobs.isEmpty {
                 for i in jobs.indices where jobs[i].state != .done {
                     for k in jobs[i].pieces.indices where jobs[i].pieces[k].complete {
                         let p = jobs[i].pieces[k]
@@ -145,7 +146,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     private func part(_ p: UUID) -> URL { root.appendingPathComponent(p.uuidString) }
     @discardableResult private func save() -> Bool {
         do {
-            try JSONEncoder().encode(jobs).write(to: root.appendingPathComponent("jobs.json"), options: .atomic)
+            try manifest.save(jobs)
             return true
         } catch { notice = error.localizedDescription; return false }
     }
