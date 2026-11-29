@@ -3,6 +3,7 @@ import Combine
 import DownloadPCore
 import CryptoKit
 import UserNotifications
+import OSLog
 
 struct Transfer: Codable, Identifiable {
     enum State: String, Codable { case queued, running, paused, failed, done }
@@ -50,6 +51,21 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     @Published var rates = [UUID:Double]()
     @Published var notice: String?
     var backgroundFinished: (() -> Void)?
+    private let logger = Logger(subsystem:"com.baghdadhost.DownloadP",category:"transfers")
+    private var recentDiagnostics = [TransferDiagnostic]()
+    var diagnosticExport: String {
+        guard let data = try? JSONEncoder().encode(recentDiagnostics) else { return "[]" }
+        return String(decoding:data,as:UTF8.self)
+    }
+    private func record(_ event: TransferDiagnostic.Event, jobID: UUID, error: Error? = nil) {
+        let record = TransferDiagnostic(jobID:jobID,event:event,error:error.map { $0 as NSError })
+        recentDiagnostics.append(record)
+        if recentDiagnostics.count > 128 { recentDiagnostics.removeFirst(recentDiagnostics.count-128) }
+        guard let data = try? JSONEncoder().encode(record) else { return }
+        let line = String(decoding:data,as:UTF8.self)
+        if event == .failed { logger.error("\(line, privacy: .public)") }
+        else { logger.info("\(line, privacy: .public)") }
+    }
     private var ready = false
     private var timer: Timer?
     private var rateSlot = Date.distantPast
@@ -150,7 +166,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             if UserDefaults.standard.bool(forKey:"semantic"),j.category == "Other" { j.customCategory = SemanticCategory.guess(name) }
             j.expectedHash = hash
             j.inboxKey = inboxKey
-            jobs.append(j); added.append(j.id)
+            jobs.append(j); added.append(j.id); record(.queued,jobID:j.id)
         }
         if save() { pump() }; return added
     }
@@ -170,6 +186,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     func pause(_ id: UUID) {
         guard let i = jobs.firstIndex(where: { $0.id == id }), [.queued,.running].contains(jobs[i].state), !merging.contains(id) else { return }
         jobs[i].state = .paused
+        record(.paused,jobID:id)
         cancelPending(i,keepResume:true)
         save(); pump()
     }
@@ -206,6 +223,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
         }
         jobs[i].state = .queued
         jobs[i].error = nil
+        record(.resumed,jobID:id)
         for k in jobs[i].pieces.indices { jobs[i].pieces[k].failures = 0 }
         if save() { pump() }
     }
@@ -373,6 +391,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     private func clear(_ key: UUID) { active[key] = nil; bytes[key] = nil; rates[key] = nil; samples[key] = nil }
     private func fail(_ i: Int,_ error: Error) {
         jobs[i].state = .failed
+        record(.failed,jobID:jobs[i].id,error:error)
         let cause = error as NSError
         // Persist domain/code only for networking failures; request URLs can contain credentials.
         if cause.domain == NSURLErrorDomain || cause.domain == NSPOSIXErrorDomain {
@@ -426,6 +445,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                 DispatchQueue.main.async {
                     guard let index = self.jobs.firstIndex(where: { $0.id == j.id }) else { return }
                     self.jobs[index].state = .done
+                    self.record(.completed,jobID:j.id)
                     self.jobs[index].digest = digest
                     self.merging.remove(j.id)
                     if self.save() { for url in files { try? self.fm.removeItem(at:url) } }

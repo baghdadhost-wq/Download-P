@@ -49,6 +49,9 @@
     "priority": "P0",
     "after": [
       "T00-005"
+    ],
+    "requires": [
+      "T00-001"
     ]
   },
   {

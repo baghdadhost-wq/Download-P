@@ -93,6 +93,7 @@ struct Home: View {
                     NavigationLink("لوحة التحكم و REST API") { ControlPanel() }
                     NavigationLink("تنزيل المواقع وتصفحها دون إنترنت") { SitesScreen() }
                     Link("إصدارات التطبيق وملفات البناء",destination:URL(string:"https://github.com/baghdadhost-wq/Download-P/actions/workflows/ios.yml")!)
+                    ShareLink(item:store.diagnosticExport) { Label("تصدير تشخيص النقل",systemImage:"stethoscope") }
                     ShareLink(item:store.jobs.map { $0.url.absoluteString }.joined(separator:"\n")) { Label("تصدير الروابط",systemImage:"square.and.arrow.up") }
                 }.navigationTitle("الإعدادات")
             }.tabItem { Label("الإعدادات",systemImage:"gear") }

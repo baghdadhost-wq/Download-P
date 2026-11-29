@@ -8,8 +8,8 @@
     "evidence": "Selected iOS/iPadOS 17 and client macOS 13. LIMITATIONS.md defines API availability and alternatives. Tests/test_platform.py passed actual configs and three drift cases. Runtime device acceptance remains separate."
   },
   "T00-003": {
-    "status": "TESTED",
-    "evidence": "swift test on Swift 6.1.2 Linux: 3 XCTest cases passed (session injection, unchanged paths, invalid storage). Native iOS integration build pending."
+    "status": "VERIFIED",
+    "evidence": "3b00a918: workflow 46198673734 passed package tests, native iOS Release build and simulator background transfers. Dependency-injected production defaults passed integration."
   },
   "T00-004": {
     "status": "IN_PROGRESS",
@@ -20,8 +20,8 @@
     "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
   },
   "T00-006": {
-    "status": "NOT_STARTED",
-    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
+    "status": "TESTED",
+    "evidence": "Two DiagnosticTests passed on Swift 6.1.2. NSError Authorization, Cookie, URL query, description and arbitrary underlying domain never enter encoded records. OSLog and UI export share this type. Native target link pending."
   },
   "T00-007": {
     "status": "IN_PROGRESS",

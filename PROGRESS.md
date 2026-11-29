@@ -209,3 +209,7 @@ T22-004 TESTED at planner level. The shipping merge path now checks exact interv
 T16-005 remains IN_PROGRESS pending native FTP verification. Local fixture transfer/failure checks and six portable Swift cases passed.
 
 T23-005 IN_PROGRESS: added continuous validation of the 285-card graph, baseline inventory and Python regression suite. iOS build and simulator remain independently tracked.
+
+T00-006 TESTED: queued, paused, resumed, failed and completed events now use a structured redacted diagnostic type. Two secret-redaction tests passed within the eight-test Swift suite.
+
+T00-003 VERIFIED following successful native integration run 46198673734. This run passed the simulator transfer test; older run 46198510967 timed out during segmented transfer.
