@@ -6,7 +6,7 @@ import UserNotifications
 import OSLog
 
 struct Transfer: Codable, Identifiable {
-    enum State: String, Codable { case queued, running, paused, failed, done }
+    typealias State = TransferState
     var id = UUID()
     var url: URL
     var name: String
@@ -184,8 +184,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
         return j.pieces.reduce(0) { $0 + ($1.complete ? $1.end - $1.start + 1 : bytes[$1.id,default:0]) }
     }
     func pause(_ id: UUID) {
-        guard let i = jobs.firstIndex(where: { $0.id == id }), [.queued,.running].contains(jobs[i].state), !merging.contains(id) else { return }
-        jobs[i].state = .paused
+        guard let i = jobs.firstIndex(where: { $0.id == id }), !merging.contains(id), jobs[i].state.move(to:.paused) else { return }
         record(.paused,jobID:id)
         cancelPending(i,keepResume:true)
         save(); pump()
@@ -212,7 +211,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
         }
     }
     func resume(_ id: UUID, replacement: URL? = nil) {
-        guard let i = jobs.firstIndex(where: { $0.id == id }), [.paused,.failed].contains(jobs[i].state) else { return }
+        guard let i = jobs.firstIndex(where: { $0.id == id }), jobs[i].state.move(to:.queued) else { return }
         if let replacement, replacement != jobs[i].url {
             cancelPending(i)
             jobs[i].url = replacement
@@ -221,7 +220,6 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             for old in jobs[i].pieces { try? fm.removeItem(at:part(old.id)) }
             jobs[i].pieces = []; jobs[i].parallel = false; jobs[i].cursor = 0; jobs[i].total = -1
         }
-        jobs[i].state = .queued
         jobs[i].error = nil
         record(.resumed,jobID:id)
         for k in jobs[i].pieces.indices { jobs[i].pieces[k].failures = 0 }
@@ -284,7 +282,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             if jobs[i].state == .queued {
                 let running = jobs.filter { $0.state == .running && $0.queue == jobs[i].queue }.count
                 guard running < max(1,UserDefaults.standard.integer(forKey:"limit."+jobs[i].queue)) else { continue }
-                jobs[i].state = .running
+                guard jobs[i].state.move(to:.running) else { continue }
             }
             guard jobs[i].state == .running else { continue }
             if jobs[i].pieces.isEmpty && !jobs[i].parallel { jobs[i].pieces = [Piece(start:0,end:-2)] }
@@ -390,7 +388,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
     }
     private func clear(_ key: UUID) { active[key] = nil; bytes[key] = nil; rates[key] = nil; samples[key] = nil }
     private func fail(_ i: Int,_ error: Error) {
-        jobs[i].state = .failed
+        guard jobs[i].state.move(to:.failed) else { return }
         record(.failed,jobID:jobs[i].id,error:error)
         let cause = error as NSError
         // Persist domain/code only for networking failures; request URLs can contain credentials.
@@ -444,7 +442,9 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                 else { try self.fm.moveItem(at:temp,to:dest) }
                 DispatchQueue.main.async {
                     guard let index = self.jobs.firstIndex(where: { $0.id == j.id }) else { return }
-                    self.jobs[index].state = .done
+                    guard self.jobs[index].state.move(to:.done) else {
+                        self.merging.remove(j.id); self.finishEvents(); return
+                    }
                     self.record(.completed,jobID:j.id)
                     self.jobs[index].digest = digest
                     self.merging.remove(j.id)

@@ -213,3 +213,5 @@ T23-005 IN_PROGRESS: added continuous validation of the 285-card graph, baseline
 T00-006 TESTED: queued, paused, resumed, failed and completed events now use a structured redacted diagnostic type. Two secret-redaction tests passed within the eight-test Swift suite.
 
 T00-003 VERIFIED following successful native integration run 46198673734. This run passed the simulator transfer test; older run 46198510967 timed out during segmented transfer.
+
+T00-004 VERIFIED. The scheduler, pause, retry, failure and merge paths use the same portable state machine. All 25 state pairs and the persisted representation were exercised.

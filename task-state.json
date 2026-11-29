@@ -12,8 +12,8 @@
     "evidence": "3b00a918: workflow 46198673734 passed package tests, native iOS Release build and simulator background transfers. Dependency-injected production defaults passed integration."
   },
   "T00-004": {
-    "status": "IN_PROGRESS",
-    "evidence": "Partial coverage; full objective and boundary cases unverified. project.yml; Package.swift; App/Transfers.swift; .github/workflows/ios.yml"
+    "status": "VERIFIED",
+    "evidence": "TransferStateTests cover all 25 transition pairs, unchanged state after rejection, historical JSON strings, and unknown state rejection. App uses the same state machine for start/pause/resume/fail/finish. 10 Swift tests passed."
   },
   "T00-005": {
     "status": "IN_PROGRESS",
