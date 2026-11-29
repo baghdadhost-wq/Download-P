@@ -182,6 +182,7 @@ struct AddSheet: View {
     @State private var input = ""
     @State private var queue = "Main"
     @State private var lanes = 4
+    @State private var adaptiveRanges = false
     @State private var later = false
     @State private var when = Date()
     @State private var cellular = true
@@ -207,6 +208,7 @@ struct AddSheet: View {
                 Section {
                     TextField("اسم الطابور",text:$queue)
                     Stepper("الاتصالات لكل ملف · \(lanes)",value:$lanes,in:1...32)
+                    Toggle("إعادة توزيع النطاقات أثناء التنزيل",isOn:$adaptiveRanges)
                     Toggle("السماح بالبيانات الخلوية",isOn:$cellular)
                     Toggle("تحديد وقت البدء",isOn:$later)
                     if later { DatePicker("البداية",selection:$when,in:Date()...) }
@@ -222,7 +224,7 @@ struct AddSheet: View {
                     let urls = rows.compactMap(URL.init(string:)).filter { ["http","https"].contains($0.scheme ?? "") && $0.host != nil }
                     guard !urls.isEmpty, urls.count == rows.count else { error = "تحقق من روابط HTTP أو HTTPS"; return }
                     guard hash.isEmpty || (urls.count == 1 && hash.count == 64 && hash.allSatisfy(\.isHexDigit)) else { error = "تحقق من قيمة SHA-256"; return }
-                    store.add(urls,queue:queue.isEmpty ? "Main" : queue,lanes:lanes,date:later ? when : .now,cellular:cellular,hash:hash.isEmpty ? nil : hash)
+                    store.add(urls,queue:queue.isEmpty ? "Main" : queue,lanes:lanes,date:later ? when : .now,cellular:cellular,hash:hash.isEmpty ? nil : hash,adaptiveRanges:adaptiveRanges)
                     dismiss()
                 } }
             }

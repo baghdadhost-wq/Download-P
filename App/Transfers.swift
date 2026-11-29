@@ -12,6 +12,7 @@ struct Transfer: Codable, Identifiable {
     var name: String
     var queue: String
     var state = State.queued
+    var adaptiveRanges: Bool?
     var lanes: Int
     var total: Int64 = -1
     var validator: String?
@@ -150,7 +151,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
             return true
         } catch { notice = error.localizedDescription; return false }
     }
-    @discardableResult func add(_ urls: [URL], queue: String, lanes: Int, date: Date, cellular: Bool, hash: String? = nil, inboxKey:UUID? = nil) -> [UUID] {
+    @discardableResult func add(_ urls: [URL], queue: String, lanes: Int, date: Date, cellular: Bool, hash: String? = nil, inboxKey:UUID? = nil, adaptiveRanges:Bool = false) -> [UUID] {
         var added = [UUID]()
         for url in urls where ["https","http"].contains(url.scheme?.lowercased() ?? "") && url.host != nil {
             let leaf = url.lastPathComponent
@@ -162,6 +163,7 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                path.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && !$0.contains("/") && !$0.contains("\\") }) {
                 j.modelPath = ([path[0],path[1],path[3]] + Array(path.dropFirst(4))).joined(separator:"/")
             }
+            j.adaptiveRanges = adaptiveRanges
             j.earliest = date
             j.cellular = cellular
             if UserDefaults.standard.bool(forKey:"semantic"),j.category == "Other" { j.customCategory = SemanticCategory.guess(name) }
@@ -357,7 +359,12 @@ final class Transfers: NSObject, ObservableObject, URLSessionDownloadDelegate {
                     jobs[i].parallel = true
                     jobs[i].validator = tag
                     jobs[i].cursor = 0
-                    jobs[i].pieces = []
+                    let prefs = UserDefaults.standard
+                    let hasBudget = prefs.integer(forKey:"quotaMiB") > 0 || prefs.integer(forKey:"rateKiB") > 0
+                    if jobs[i].adaptiveRanges != true && !hasBudget {
+                        jobs[i].pieces = RangePlanner.backgroundBatch(total:total,lanes:jobs[i].lanes)
+                        jobs[i].cursor = total
+                    } else { jobs[i].pieces = [] }
                 } else { jobs[i].pieces = [Piece(start:0,end:-1)] }
             } else if p.end < 0 && res.statusCode == 200 {
                 jobs[i].total = n

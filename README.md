@@ -54,3 +54,5 @@
 
 See START_HERE_AR.md for setup. Merge into existing repository carefully. This package is a development specification, not application source code. Task status is initially unaudited.
 
+
+افتراضيا يسلم المحرك جميع نطاقات الملف، حتى سقف الاتصالات المحدد، إلى جلسة النظام فور اكتمال فحص الخادم. بذلك يمكن استقبال الملف بعد الانتقال إلى تطبيق آخر دون الحاجة إلى إيقاظ Download P لتوزيع دفعات جديدة. خيار «إعادة توزيع النطاقات أثناء التنزيل» يعيد تفعيل التوزيع التدريجي. حدود السرعة والحصص تستخدم التوزيع التدريجي أيضا. تستمر المهام القديمة ذات الأجزاء المحفوظة من نطاقاتها الحالية.

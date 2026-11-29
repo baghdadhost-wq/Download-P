@@ -42,3 +42,19 @@ final class RangePlannerTests: XCTestCase {
         XCTAssertEqual(RangePlanner.next(cursor:.max-1,total:.max,lanes:32,budget:0)?.end, .max-1)
     }
 }
+
+extension RangePlannerTests {
+    func testBackgroundBatchIsCompleteBeforeAnyResponse() {
+        for total in [Int64(1),1_048_575,16_777_217,Int64.max] {
+            for lanes in 1...32 {
+                var pieces = RangePlanner.backgroundBatch(total:total,lanes:lanes)
+                XCTAssertTrue((1...lanes).contains(pieces.count))
+                for i in pieces.indices { pieces[i].complete = true }
+                XCTAssertTrue(RangePlanner.completeCoverage(pieces,total:total))
+            }
+        }
+        XCTAssertEqual(RangePlanner.backgroundBatch(total:16_777_216,lanes:4).count,4)
+        XCTAssertTrue(RangePlanner.backgroundBatch(total:0,lanes:4).isEmpty)
+        XCTAssertTrue(RangePlanner.backgroundBatch(total:1,lanes:33).isEmpty)
+    }
+}

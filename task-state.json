@@ -196,8 +196,8 @@
     "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift"
   },
   "T03-011": {
-    "status": "NOT_STARTED",
-    "evidence": "No matching implementation or acceptance evidence located in the baseline. Reviewed App/Transfers.swift"
+    "status": "TESTED",
+    "evidence": "RangePlannerTests exercise a self-contained fixed batch for every lane count up to 32 and totals through Int64.max, without a second scheduling callback. Native background integration on latest tree pending."
   },
   "T03-012": {
     "status": "NOT_STARTED",

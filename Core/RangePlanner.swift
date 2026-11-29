@@ -25,6 +25,22 @@ public struct Piece: Codable, Identifiable {
 }
 
 public enum RangePlanner {
+    /// All ranges can be handed to the system before suspension. No completion callback is
+    /// needed to allocate a subsequent wave. Distribute the remainder without rounding overflow.
+    public static func backgroundBatch(total: Int64, lanes: Int) -> [Piece] {
+        guard total > 0, (1...32).contains(lanes) else { return [] }
+        let count = min(Int64(lanes), max(1,total / 1_048_576))
+        let quotient = total / count
+        let remainder = total % count
+        var cursor: Int64 = 0
+        return (0..<count).map { index in
+            let length = quotient + (index < remainder ? 1 : 0)
+            let piece = Piece(start:cursor,end:cursor + (length - 1))
+            cursor += length
+            return piece
+        }
+    }
+
     public static func next(cursor: Int64, total: Int64, lanes: Int, budget: Int64) -> Piece? {
         guard cursor >= 0, total > cursor, (1...32).contains(lanes), budget >= 0 else { return nil }
         let remaining = total - cursor

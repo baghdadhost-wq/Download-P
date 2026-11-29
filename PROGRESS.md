@@ -217,3 +217,5 @@ T00-003 VERIFIED following successful native integration run 46198673734. This r
 T00-004 VERIFIED. The scheduler, pause, retry, failure and merge paths use the same portable state machine. All 25 state pairs and the persisted representation were exercised.
 
 T00-005 VERIFIED. Versioned manifest snapshots retain the prior readable generation. Damaged or unsupported snapshots cannot be silently replaced by an empty download list. Thirteen Swift cases passed.
+
+T03-011 TESTED. Reproduced a historical CI timeout after a partial wave of ranges. New default submits an entire fixed batch after probing. Adaptive allocation remains selectable and is used for byte budgets. Fourteen Swift tests passed.
